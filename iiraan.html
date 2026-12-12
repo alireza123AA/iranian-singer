@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>غم‌خونه | دنیای هنرمندان ماندگار</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    background:#101411;
+    color:#eee9df;
+    font-family:Vazirmatn,Tahoma,sans-serif;
+}
+
+:root{
+    --green:#103d2c;
+    --green2:#1b513a;
+    --gold:#d4ad65;
+    --red:#85283d;
+    --cream:#f1e4c8;
+    --card:#1b211d;
+}
+
+header{
+    background:linear-gradient(135deg,#071d15,#123d2b,#101411);
+    padding:35px 15px;
+    text-align:center;
+    border-bottom:3px solid var(--gold);
+}
+
+.logo{
+    color:var(--gold);
+    font-size:42px;
+    font-weight:900;
+    margin:0;
+    letter-spacing:1px;
+}
+
+.subtitle{
+    color:#e4d7c6;
+    margin-top:8px;
+}
+
+nav{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:16px;
+    background:#151d18;
+    border-bottom:1px solid #80683e;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+nav button{
+    background:transparent;
+    border:1px solid #80683e;
+    color:var(--cream);
+    padding:9px 18px;
+    border-radius:7px;
+    font-family:inherit;
+    cursor:pointer;
+}
+
+nav button:hover{
+    background:var(--gold);
+    color:#111;
+}
+
+.page{
+    display:none;
+    animation:appear .35s ease;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes appear{
+    from{opacity:0;transform:translateY(8px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.hero{
+    text-align:center;
+    padding:65px 20px;
+    background:linear-gradient(135deg,#102d20,#17221a,#311421);
+}
+
+.hero h2{
+    color:var(--gold);
+    font-size:32px;
+    margin:0 0 15px;
+}
+
+.hero p{
+    max-width:750px;
+    margin:auto;
+    line-height:2.2;
+    color:#e0d8cb;
+}
+
+.section-title{
+    text-align:center;
+    color:var(--gold);
+    font-size:27px;
+    margin:45px 10px 25px;
+}
+
+.artist-list{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+    padding:20px;
+}
+
+.artist-card{
+    width:255px;
+    background:var(--card);
+    border:1px solid #76613c;
+    border-radius:15px;
+    overflow:hidden;
+    text-align:center;
+    padding-bottom:22px;
+    transition:.3s;
+}
+
+.artist-card:hover{
+    transform:translateY(-8px);
+    border-color:var(--gold);
+    box-shadow:0 10px 30px #0008;
+}
+
+.artist-card img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    background:#27352c;
+}
+
+.artist-card h3{
+    color:var(--gold);
+    font-size:20px;
+}
+
+.artist-card p{
+    color:#c8c0b3;
+    font-size:13px;
+    padding:0 10px;
+}
+
+.gold-button{
+    background:var(--red);
+    color:white;
+    border:0;
+    border-radius:7px;
+    padding:11px 22px;
+    font-family:inherit;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.gold-button:hover{
+    background:var(--gold);
+    color:#111;
+}
+
+.about-site{
+    max-width:900px;
+    margin:45px auto;
+    padding:25px;
+    background:#1b241e;
+    border-right:4px solid var(--gold);
+    border-radius:12px;
+    line-height:2.2;
+}
+
+.artist-header{
+    text-align:center;
+    padding:45px 15px;
+    background:linear-gradient(130deg,#0b291d,#20251d,#351522);
+    border-bottom:2px solid var(--gold);
+}
+
+.artist-header h1{
+    color:var(--gold);
+    font-size:35px;
+    margin:0;
+}
+
+.artist-header p{
+    color:#e2d7c9;
+}
+
+.artist-cover{
+    display:block;
+    width:310px;
+    max-width:90%;
+    height:360px;
+    object-fit:cover;
+    margin:30px auto;
+    border:3px solid var(--gold);
+    border-radius:15px;
+    background:#29372d;
+}
+
+.article{
+    max-width:950px;
+    margin:30px auto;
+    padding:0 18px;
+}
+
+.info-box{
+    background:#1b241e;
+    border:1px solid #4d5949;
+    border-right:5px solid var(--red);
+    border-radius:12px;
+    padding:22px;
+    margin:25px 0;
+    line-height:2.3;
+}
+
+.info-box h2{
+    color:var(--gold);
+    font-size:23px;
+    margin-top:0;
+    border-bottom:1px solid #655536;
+    padding-bottom:10px;
+}
+.info-box p{
+    color:#e2ded5;
+}
+
+.info-box ul{
+    padding-right:25px;
+}
+
+.info-box li{
+    margin:9px 0;
+    color:#e9dfcf;
+}
+
+.quote{
+    background:#311923;
+    color:#f0d7a2;
+    text-align:center;
+    border-radius:12px;
+    padding:25px;
+    margin:30px 0;
+    font-size:19px;
+}
+
+.back-button{
+    display:block;
+    margin:35px auto;
+    background:var(--green2);
+    color:white;
+    border:1px solid var(--gold);
+    padding:12px 30px;
+    border-radius:8px;
+    font-family:inherit;
+    cursor:pointer;
+}
+
+.back-button:hover{
+    background:var(--gold);
+    color:#111;
+}
+
+footer{
+    margin-top:55px;
+    padding:35px 15px;
+    background:#071e15;
+    border-top:3px solid var(--gold);
+    text-align:center;
+    color:var(--gold);
+    line-height:2.3;
+}
+
+footer .footer-name{
+    color:#e6d5bd;
+    font-weight:800;
+}
+
+.small-text{
+    color:#bdb5a8;
+    font-size:13px;
+}
+
+@media(max-width:600px){
+    .logo{font-size:30px}
+    .hero h2{font-size:24px}
+    .artist-header h1{font-size:27px}
+    .artist-card{width:90%}
+    nav button{padding:8px 11px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1 class="logo">غم‌خونه</h1>
+    <div class="subtitle">دنیایی از صداهای ماندگار و خاطره‌های فراموش‌نشدنی</div>
+</header>
+
+<nav>
+    <button onclick="showPage('home')">صفحه اصلی</button>
+    <button onclick="showPage('dariush')">داریوش</button>
+    <button onclick="showPage('sattar')">ستار</button>
+    <button onclick="showPage('foroughi')">فریدون فروغی</button>
+    <button onclick="showPage('ebi')">ابی</button>
+    <button onclick="showPage('behrouz')">بهروز وثوقی</button>
+</nav>
+
+<!-- صفحه اصلی -->
+
+<div id="home" class="page active">
+
+<section class="hero">
+    <h2>به غم‌خونه خوش آمدید</h2>
+    <p>
+        اینجا جایی برای یادآوری صداها، چهره‌ها و خاطراتی است
+        که با گذشت زمان فراموش نمی‌شوند.
+        در این مجموعه با زندگی هنرمندان محبوب موسیقی و سینمای ایران
+        آشنا می‌شویم.
+    </p>
+</section>
+
+<h2 class="section-title">هنرمندان این مجموعه</h2>
+
+<div class="artist-list">
+
+<div class="artist-card">
+    <img src="https://i.iranintl.com/images/rdk9umy0/production/149b7423c3a8c69a3dee1f8c8236b588753442e4-438x407.jpg?auto=format&fit=max&h=576&q=80&rect=16%2C0%2C407%2C407&w=576" alt="داریوش اقبالی">
+    <h3>داریوش اقبالی</h3>
+    <p>صدایی ماندگار و پر از احساس</p>
+    <button class="gold-button" onclick="showPage('dariush')">ورود به صفحه داریوش</button>
+</div>
+
+<div class="artist-card">
+    <img src="https://3.bp.blogspot.com/-hyoxgQn-VLs/TjO1TDkxmhI/AAAAAAAAAXE/owcdMI4Y4tA/s1600/Sattarwall.jpg" alt="ستار">
+    <h3>ستار</h3>
+    <p>یکی از چهره‌های محبوب موسیقی پاپ</p>
+    <button class="gold-button" onclick="showPage('sattar')">ورود به صفحه ستار</button>
+</div>
+
+<div class="artist-card">
+    <img src="https://assets.rjassets.com/static/artists/photos/fereidoon-foroughi-9a16e4964eb646b-photo.jpg" alt="فریدون فروغی">
+    <h3>فریدون فروغی</h3>
+    <p>صدایی متفاوت در موسیقی ایران</p>
+    <button class="gold-button" onclick="showPage('foroughi')">ورود به صفحه فریدون</button>
+</div>
+
+<div class="artist-card">
+    <img src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/62/60/c2/6260c24b-b371-1479-9ca2-9b5e2a00b6fc/pr_source.png/486x486bb.png" alt="ابی">
+    <h3>ابی</h3>
+    <p>صدایی قدرتمند و شناخته‌شده</p>
+    <button class="gold-button" onclick="showPage('ebi')">ورود به صفحه ابی</button>
+</div>
+
+<div class="artist-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Behrouz_Vossoughi.jpg" alt="بهروز وثوقی">
+    <h3>بهروز وثوقی</h3>
+    <p>چهره ماندگار سینمای ایران</p>
+    <button class="gold-button" onclick="showPage('behrouz')">ورود به صفحه بهروز</button>
+</div>
+
+</div>
+
+<div class="about-site">
+    <h2>درباره غم‌خونه</h2>
+    <p>
+        غم‌خونه مجموعه‌ای برای معرفی هنرمندانی است که آثارشان
+        بخشی از خاطرات مردم ایران شده است.
+        هدف این سایت آشنایی بیشتر با زندگی، فعالیت‌ها،
+        آثار و مسیر هنری این چهره‌های ماندگار است.
+    </p>
+    <p>
+        هر هنرمند داستان مخصوص خودش را دارد؛
+        داستانی از تلاش، هنر، خاطره و سال‌ها فعالیت.
+    </p>
+</div>
+
+</div>
+<!-- صفحه داریوش -->
+
+<div id="dariush" class="page">
+
+<div class="artist-header">
+    <h1>داریوش اقبالی</h1>
+    <p>صدایی که برای چند نسل خاطره ساخته است</p>
+</div>
+
+<img class="artist-cover" src="https://i.iranintl.com/images/rdk9umy0/production/149b7423c3a8c69a3dee1f8c8236b588753442e4-438x407.jpg?auto=format&fit=max&h=576&q=80&rect=16%2C0%2C407%2C407&w=576" alt="داریوش اقبالی">
+
+<div class="article">
+
+<div class="info-box">
+<h2>معرفی و زندگی‌نامه</h2>
+<p>
+داریوش اقبالی از خوانندگان شناخته‌شده موسیقی پاپ ایران است.
+او در سال ۱۳۳۰ در تهران متولد شد.
+صدای خاص، شیوه اجرای متفاوت و انتخاب ترانه‌های اجتماعی
+از ویژگی‌های مهم فعالیت هنری او هستند.
+</p>
+<p>
+داریوش از دوران جوانی به موسیقی علاقه داشت.
+با آغاز فعالیت حرفه‌ای خود به‌تدریج شناخته شد
+و به یکی از چهره‌های تأثیرگذار موسیقی فارسی تبدیل شد.
+</p>
+</div>
+
+<div class="info-box">
+<h2>شروع فعالیت هنری</h2>
+<p>
+فعالیت حرفه‌ای داریوش در دهه ۱۳۵۰ شکل جدی‌تری پیدا کرد.
+او با اجرای ترانه‌های متفاوت و همکاری با آهنگ‌سازان و ترانه‌سرایان
+مطرح، جایگاه خود را در موسیقی ایران تثبیت کرد.
+</p>
+<p>
+آثار او تنها به ترانه‌های عاشقانه محدود نیستند؛
+بسیاری از آهنگ‌هایش به موضوعاتی مانند آزادی،
+امید، مشکلات اجتماعی و زندگی انسان می‌پردازند.
+</p>
+</div>
+
+<div class="info-box">
+<h2>آثار و ترانه‌های شناخته‌شده</h2>
+<ul>
+<li>یاور همیشه مؤمن</li>
+<li>دستای تو</li>
+<li>شام آخر</li>
+<li>بوی گندم</li>
+<li>دنیای این روزای من</li>
+<li>به من نگو دوست دارم</li>
+<li>نفرین‌نامه</li>
+<li>آهای مردم دنیا</li>
+<li>سفره سین</li>
+<li>چشم من</li>
+</ul>
+<p class="small-text">
+این فهرست نمونه‌ای از آثار شناخته‌شده اوست و فهرست کامل آثار نیست.
+</p>
+</div>
+
+<div class="info-box">
+<h2>ویژگی صدای داریوش</h2>
+<p>
+صدای داریوش به دلیل رنگ خاص، قدرت بیان و احساس موجود در اجرای او
+شناخته می‌شود. او در بسیاری از ترانه‌ها تلاش کرده است
+مفهوم شعر را به شکلی روشن به شنونده منتقل کند.
+</p>
+</div>
+
+<div class="info-box">
+<h2>جایگاه در موسیقی ایران</h2>
+<p>
+داریوش از خوانندگانی است که آثارش در میان نسل‌های مختلف شنوندگان
+محبوبیت پیدا کرده است. بسیاری از ترانه‌های او همچنان
+در برنامه‌ها و مجموعه‌های موسیقی قدیمی و جدید شنیده می‌شوند.
+</p>
+</div>
+
+<div class="quote">
+بعضی صداها فقط شنیده نمی‌شوند؛ در خاطره‌ها می‌مانند.
+</div>
+
+</div>
+<button class="back-button" onclick="showPage('home')">بازگشت به صفحه اصلی</button>
+</div>
+
+<!-- صفحه ستار -->
+
+<div id="sattar" class="page">
+
+<div class="artist-header">
+    <h1>ستار</h1>
+    <p>صدایی آشنا در موسیقی پاپ فارسی</p>
+</div>
+
+<img class="artist-cover" src="https://3.bp.blogspot.com/-hyoxgQn-VLs/TjO1TDkxmhI/AAAAAAAAAXE/owcdMI4Y4tA/s1600/Sattarwall.jpg" alt="ستار">
+
+<div class="article">
+
+<div class="info-box">
+<h2>معرفی و زندگی‌نامه</h2>
+<p>
+ستار با نام اصلی عبدالحسن ستارپور، خواننده ایرانی موسیقی پاپ است.
+او در سال ۱۳۲۸ در تهران متولد شد.
+صدای گرم و اجرای ترانه‌های عاشقانه از ویژگی‌های شناخته‌شده اوست.
+</p>
+<p>
+ستار از خوانندگانی است که با آثار خود در موسیقی پاپ فارسی
+جایگاه ویژه‌ای به دست آورده است.
+</p>
+</div>
+
+<div class="info-box">
+<h2>آغاز فعالیت هنری</h2>
+<p>
+ستار از جوانی به موسیقی علاقه داشت و فعالیت هنری خود را آغاز کرد.
+او به‌تدریج با اجرای ترانه‌های مختلف شناخته شد
+و توانست مخاطبان زیادی پیدا کند.
+</p>
+<p>
+فعالیت او در موسیقی پاپ، مجموعه‌ای از آثار عاشقانه
+و ترانه‌های خاطره‌انگیز را در بر می‌گیرد.
+</p>
+</div>
+
+<div class="info-box">
+<h2>ترانه‌های شناخته‌شده</h2>
+<ul>
+<li>گل سنگم</li>
+<li>شازده خانوم</li>
+<li>همسفر</li>
+<li>خانه به دوش</li>
+<li>دختر همسایه</li>
+<li>عاشقانه</li>
+</ul>
+<p class="small-text">
+این موارد نمونه‌هایی از ترانه‌های منسوب به آثار شناخته‌شده ستار هستند.
+</p>
+</div>
+
+<div class="info-box">
+<h2>سبک موسیقی</h2>
+<p>
+بخش مهمی از آثار ستار در سبک موسیقی پاپ و عاشقانه قرار می‌گیرد.
+شیوه اجرای او، انتخاب ملودی‌های احساسی و صدای گرمش
+از دلایل محبوبیت او در میان شنوندگان موسیقی فارسی است.
+</p>
+</div>
+
+<div class="info-box">
+<h2>جایگاه هنری</h2>
+<p>
+ستار یکی از نام‌های آشنا برای علاقه‌مندان موسیقی قدیمی ایران است.
+آثار او در میان ایرانیان داخل و خارج از کشور شنوندگان بسیاری دارد.
+</p>
+</div>
+
+<div class="quote">
+موسیقی گاهی خاطراتی را زنده می‌کند که هیچ‌وقت فراموش نمی‌شوند.
+</div>
+</div>
+<button class="back-button" onclick="showPage('home')">بازگشت به صفحه اصلی</button>
+</div>
+
+<!-- صفحه فریدون فروغی -->
+
+<div id="foroughi" class="page">
+
+<div class="artist-header">
+    <h1>فریدون فروغی</h1>
+    <p>صدایی متفاوت و فراموش‌نشدنی</p>
+</div>
+
+<img class="artist-cover" src="https://assets.rjassets.com/static/artists/photos/fereidoon-foroughi-9a16e4964eb646b-photo.jpg" alt="فریدون فروغی">
+
+<div class="article">
+
+<div class="info-box">
+<h2>معرفی و زندگی‌نامه</h2>
+<p>
+فریدون فروغی در سال ۱۳۲۹ در تهران متولد شد.
+او خواننده، آهنگ‌ساز و نوازنده ایرانی بود.
+صدای متفاوت و سبک ویژه او باعث شد
+در تاریخ موسیقی ایران جایگاه خاصی پیدا کند.
+</p>
+<p>
+فریدون از دوران جوانی به موسیقی علاقه داشت.
+او به موسیقی غربی، به‌خصوص بلوز و راک،
+توجه زیادی نشان می‌داد و از این سبک‌ها الهام می‌گرفت.
+</p>
+</div>
+
+<div class="info-box">
+<h2>شروع فعالیت موسیقی</h2>
+<p>
+فریدون فروغی با اجرای آثار متفاوت به‌تدریج شناخته شد.
+ترکیب موسیقی بلوز و راک با شعر فارسی،
+یکی از ویژگی‌های مهم کارهای او بود.
+</p>
+<p>
+او در ترانه‌های خود از احساسات انسانی،
+تنهایی، عشق و مسائل اجتماعی سخن می‌گفت.
+</p>
+</div>
+
+<div class="info-box">
+<h2>آثار شناخته‌شده</h2>
+<ul>
+<li>آدمک</li>
+<li>قوزک پا</li>
+<li>زندون دل</li>
+<li>نیاز</li>
+<li>نماز</li>
+<li>هوای تازه</li>
+<li>غم تنهایی</li>
+</ul>
+</div>
+
+<div class="info-box">
+<h2>سبک هنری</h2>
+<p>
+فریدون فروغی از هنرمندانی بود که سبک بلوز و راک را
+با موسیقی و شعر فارسی ترکیب کرد.
+رنگ صدای خش‌دار و شیوه اجرای خاص او
+باعث شد آثارش به‌راحتی قابل تشخیص باشند.
+</p>
+</div>
+
+<div class="info-box">
+<h2>جایگاه در موسیقی ایران</h2>
+<p>
+فریدون فروغی در میان علاقه‌مندان موسیقی قدیمی ایران
+به عنوان هنرمندی متفاوت شناخته می‌شود.
+آثار او همچنان شنیده می‌شوند و مورد توجه نسل‌های جدید نیز هستند.
+</p>
+</div>
+
+<div class="quote">
+صدای متفاوت، همیشه راه خودش را به خاطره‌ها پیدا می‌کند.
+</div>
+
+</div>
+<button class="back-button" onclick="showPage('home')">بازگشت به صفحه اصلی</button>
+</div>
+
+<!-- صفحه ابی -->
+
+<div id="ebi" class="page">
+
+<div class="artist-header">
+    <h1>ابی | ابراهیم حامدی</h1>
+    <p>صدایی قدرتمند در موسیقی پاپ فارسی</p>
+</div>
+
+<img class="artist-cover" src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/62/60/c2/6260c24b-b371-1479-9ca2-9b5e2a00b6fc/pr_source.png/486x486bb.png" alt="ابی">
+
+<div class="article">
+
+<div class="info-box">
+<h2>معرفی و زندگی‌نامه</h2>
+<p>
+ابی با نام اصلی ابراهیم حامدی، خواننده ایرانی موسیقی پاپ است.
+او در سال ۱۳۲۸ در تهران متولد شد.
+صدای قدرتمند و گستره اجرایی او از ویژگی‌های شناخته‌شده‌اش هستند.
+</p>
+<p>
+ابی از دوران جوانی به موسیقی علاقه داشت
+و فعالیت حرفه‌ای خود را آغاز کرد.
+او در ادامه به یکی از چهره‌های شناخته‌شده موسیقی پاپ فارسی تبدیل شد.
+</p>
+</div>
+
+<div class="info-box">
+<h2>شروع فعالیت هنری</h2>
+<p>
+ابی فعالیت موسیقی خود را در ایران آغاز کرد.
+پس از مهاجرت نیز فعالیت هنری خود را ادامه داد
+و آثار فراوانی در موسیقی فارسی منتشر کرد.
+</p>
+<p>
+او در طول سال‌های فعالیت با ترانه‌سرایان،
+آهنگ‌سازان و تنظیم‌کنندگان مختلف همکاری داشته است.
+</p>
+</div>
+
+<div class="info-box">
+<h2>آثار و ترانه‌های شناخته‌شده</h2>
+<ul>
+<li>شب‌زده</li>
+<li>پوست شیر</li>
+<li>مداد رنگی</li>
+<li>غریبه</li>
+<li>خلیج</li>
+<li>ستاره دنباله‌دار</li>
+<li>کی اشکاتو پاک می‌کنه</li>
+<li>عطر تو</li>
+</ul>
+</div>
+
+<div class="info-box">
+<h2>ویژگی صدای ابی</h2>
+<p>
+صدای قدرتمند، اجرای پرانرژی و توانایی اجرای ترانه‌های احساسی
+از ویژگی‌های هنری ابی است.
+او در آثار خود سبک‌های مختلفی از موسیقی پاپ را تجربه کرده است.
+</p>
+</div>
+
+<div class="info-box">
+<h2>محبوبیت و جایگاه هنری</h2>
+<p>
+ابی از خوانندگان شناخته‌شده موسیقی فارسی در خارج از ایران است.
+آثار او در میان ایرانیان کشورهای مختلف شنوندگان زیادی دارد
+و بسیاری از ترانه‌هایش به خاطرات چند نسل تبدیل شده‌اند.
+</p>
+</div>
+
+<div class="quote">
+بعضی ترانه‌ها با پایان آهنگ تمام نمی‌شوند.
+</div>
+
+</div>
+<button class="back-button" onclick="showPage('home')">بازگشت به صفحه اصلی</button>
+</div>
+
+<!-- صفحه بهروز وثوقی -->
+
+<div id="behrouz" class="page">
+
+<div class="artist-header">
+    <h1>بهروز وثوقی</h1>
+    <p>چهره ماندگار سینمای ایران</p>
+</div>
+<img class="artist-cover" src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Behrouz_Vossoughi.jpg" alt="بهروز وثوقی">
+
+<div class="article">
+
+<div class="info-box">
+<h2>معرفی و زندگی‌نامه</h2>
+<p>
+بهروز وثوقی بازیگر شناخته‌شده سینمای ایران است.
+او در سال ۱۳۱۶ در شهر خوی متولد شد.
+از او به عنوان یکی از چهره‌های مهم سینمای ایران یاد می‌شود.
+</p>
+<p>
+بهروز وثوقی از جوانی وارد دنیای بازیگری شد
+و در فیلم‌های گوناگونی نقش‌آفرینی کرد.
+توانایی او در اجرای شخصیت‌های متفاوت،
+باعث شد در سینمای ایران شناخته شود.
+</p>
+</div>
+
+<div class="info-box">
+<h2>شروع فعالیت بازیگری</h2>
+<p>
+فعالیت سینمایی بهروز وثوقی از سال‌های جوانی آغاز شد.
+او با حضور در فیلم‌های مختلف به‌تدریج به شهرت رسید.
+نقش‌آفرینی‌های او در آثار سینمایی مهم،
+نامش را در تاریخ سینمای ایران ماندگار کرد.
+</p>
+</div>
+
+<div class="info-box">
+<h2>فیلم‌های شناخته‌شده</h2>
+<ul>
+<li>قیصر</li>
+<li>گوزن‌ها</li>
+<li>داش آکل</li>
+<li>رضا موتوری</li>
+<li>تنگسیر</li>
+<li>سوته‌دلان</li>
+<li>همسفر</li>
+<li>طوقی</li>
+<li>بلوچ</li>
+<li>ممل آمریکایی</li>
+<li>کاروان‌ها</li>
+</ul>
+</div>
+
+<div class="info-box">
+<h2>نقش‌های ماندگار</h2>
+<p>
+بهروز وثوقی در نقش‌های مختلفی ظاهر شده است.
+از نقش‌های اجتماعی و جدی تا شخصیت‌های پیچیده،
+او تلاش کرده است شخصیت‌های متفاوتی را به تصویر بکشد.
+</p>
+<p>
+فیلم قیصر و گوزن‌ها از جمله آثار مهمی هستند
+که نام او را در تاریخ سینمای ایران برجسته کرده‌اند.
+</p>
+</div>
+
+<div class="info-box">
+<h2>سبک بازیگری</h2>
+<p>
+قدرت بیان، توجه به جزئیات شخصیت و توانایی انتقال احساسات
+از ویژگی‌هایی هستند که در بازی‌های او مورد توجه قرار گرفته‌اند.
+</p>
+</div>
+
+<div class="info-box">
+<h2>جایگاه در سینمای ایران</h2>
+<p>
+بهروز وثوقی از بازیگرانی است که نقش مهمی در سینمای ایران داشته است.
+آثار او همچنان مورد توجه علاقه‌مندان سینمای کلاسیک ایران قرار دارند.
+</p>
+</div>
+
+<div class="quote">
+هنر واقعی در خاطره‌ها باقی می‌ماند.
+</div>
+
+</div>
+<button class="back-button" onclick="showPage('home')">بازگشت به صفحه اصلی</button>
+</div>
+
+<footer>
+<p>برای زنده بودن دلیل آخرینم باش</p>
+<p class="footer-name">ساخته شده توسط غم خونه داریوش اقبالی</p>
+<p>EGHBALI</p>
+<p class="small-text">مجموعه‌ای برای یادآوری هنرمندان ماندگار ایران</p>
+</footer>
+
+<script>
+function showPage(pageId){
+
+    var pages=document.querySelectorAll('.page');
+
+    pages.forEach(function(page){
+        page.classList.remove('active');
+    });
+
+    var selectedPage=document.getElementById(pageId);
+
+    if(selectedPage){
+        selectedPage.classList.add('active');
+    }
+
+    window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
