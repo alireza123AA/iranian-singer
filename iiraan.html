@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>غم‌خونه | دنیای هنرمندان ماندگار</title>
 
 <style>
@@ -16,7 +15,7 @@
 body {
     font-family: Tahoma, Arial, sans-serif;
     background: #101525;
-    color: #ffffff;
+    color: #fff;
     line-height: 1.9;
 }
 
@@ -32,20 +31,21 @@ header {
 }
 
 .logo {
+    color: #ff8296;
     font-size: 27px;
     font-weight: bold;
-    color: #ff8296;
 }
 
 nav {
     display: flex;
-    gap: 18px;
+    gap: 12px;
 }
 
 nav button {
-    background: none;
-    border: none;
+    background: transparent;
+    border: 0;
     color: white;
+    padding: 8px 13px;
     cursor: pointer;
     font-size: 15px;
 }
@@ -55,8 +55,8 @@ nav button:hover {
 }
 
 .hero {
-    padding: 75px 20px;
     text-align: center;
+    padding: 75px 20px;
     background: linear-gradient(120deg, #29204b, #b83e68);
 }
 
@@ -72,7 +72,7 @@ nav button:hover {
 
 #search {
     width: 90%;
-    max-width: 430px;
+    max-width: 450px;
     padding: 15px 20px;
     border: none;
     border-radius: 30px;
@@ -81,9 +81,9 @@ nav button:hover {
 }
 
 .container {
-    max-width: 1100px;
+    max-width: 1150px;
     margin: auto;
-    padding: 35px 20px;
+    padding: 40px 20px;
 }
 
 .section-title {
@@ -95,29 +95,31 @@ nav button:hover {
 
 .artist-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     gap: 22px;
 }
 
 .artist {
     background: #202a42;
     border: 1px solid #38445f;
-    border-radius: 16px;
+    border-radius: 17px;
     overflow: hidden;
     cursor: pointer;
-    transition: 0.3s;
     text-align: center;
+    transition: 0.25s;
 }
 
 .artist:hover {
-    transform: translateY(-7px);
+    transform: translateY(-6px);
     border-color: #ff8296;
 }
 
 .artist img {
     width: 100%;
-    height: 230px;
+    height: 245px;
     object-fit: cover;
+    display: block;
+    background: #303d58;
 }
 
 .artist h3 {
@@ -128,7 +130,18 @@ nav button:hover {
 .artist p {
     color: #c5cbd8;
     font-size: 13px;
-    padding: 0 8px 15px;
+    padding: 0 8px 14px;
+}
+
+.image-source {
+    display: inline-block;
+    color: #aebbd2;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.image-source:hover {
+    color: #ff9aab;
 }
 
 .page {
@@ -139,11 +152,19 @@ nav button:hover {
     display: block;
 }
 
+.empty-message {
+    display: none;
+    color: #ff9aab;
+    text-align: center;
+    padding: 25px;
+}
+
 .artist-profile {
     max-width: 850px;
     margin: 35px auto;
     padding: 25px;
     background: #202a42;
+    border: 1px solid #38445f;
     border-radius: 18px;
 }
 
@@ -154,17 +175,20 @@ nav button:hover {
     object-fit: cover;
     border-radius: 16px;
     margin: 20px auto;
+    background: #303d58;
 }
 
 .artist-profile h1 {
     color: #ff8296;
     text-align: center;
+    margin-bottom: 20px;
 }
 
 .artist-profile p {
     color: #e0e5ef;
     line-height: 2.2;
     text-align: justify;
+    white-space: pre-line;
 }
 
 .back-btn {
@@ -176,6 +200,10 @@ nav button:hover {
     cursor: pointer;
 }
 
+.back-btn:hover {
+    background: #c83c5b;
+}
+
 .song-box {
     margin-top: 25px;
     padding: 20px;
@@ -183,16 +211,13 @@ nav button:hover {
     border-radius: 14px;
 }
 
+.song-box h2 {
+    color: #ff9aab;
+}
+
 audio {
     width: 100%;
     margin-top: 15px;
-}
-
-.empty-message {
-    display: none;
-    text-align: center;
-    color: #ff9aab;
-    padding: 25px;
 }
 
 footer {
@@ -228,8 +253,8 @@ footer strong {
 }
 </style>
 </head>
+
 <body>
-    <!-- نوار بالای سایت -->
 
 <header>
     <div class="logo">🎵 غم‌خونه</div>
@@ -238,121 +263,103 @@ footer strong {
         <button data-page="homePage">خانه</button>
         <button data-page="homePage" data-scroll="artistsSection">
             خوانندگان
-        </button>
+            </button>
     </nav>
 </header>
-
-
-<!-- صفحه اصلی -->
 
 <section id="homePage" class="page active">
 
     <div class="hero">
-
         <h1>❤️ به غم‌خونه خوش آمدید</h1>
-
-        <p>
-            دنیای صدای ماندگار و خاطره‌انگیز موسیقی ایران
-        </p>
+        <p>دنیای صدای ماندگار و خاطره‌انگیز موسیقی ایران</p>
 
         <input
-            type="text"
+            type="search"
             id="search"
             placeholder="نام خواننده را جست‌وجو کن..."
         >
-
     </div>
-
 
     <main class="container" id="artistsSection">
 
-        <h2 class="section-title">
-            هنرمندان ماندگار ایران
-        </h2>
-
+        <h2 class="section-title">هنرمندان ماندگار ایران</h2>
 
         <div class="artist-grid">
 
-
-            <!-- داریوش -->
-
-            <div class="artist" data-artist="dariush">
-
+            <article class="artist" data-artist="dariush">
                 <img
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Dariush%20Eghbali.jpg"
-                    alt="داریوش اقبالی"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Dariush_Eghbali.jpg"
+                    alt="تصویر داریوش اقبالی"
+                    loading="lazy"
                 >
-
                 <h3>داریوش اقبالی</h3>
-
                 <p>صدای ماندگار و خاطره‌انگیز</p>
+                <a class="image-source"
+                   href="https://commons.wikimedia.org/wiki/File:Dariush_Eghbali.jpg"
+                   target="_blank" rel="noopener">
+                   منبع تصویر
+                </a>
+            </article>
 
-            </div>
-
-
-            <!-- ستار -->
-
-            <div class="artist" data-artist="sattar">
-
+            <article class="artist" data-artist="sattar">
                 <img
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Sattar%20Singer.jpg"
-                    alt="ستار"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Sattar.jpg"
+                    alt="تصویر ستار"
+                    loading="lazy"
                 >
-
                 <h3>ستار</h3>
-
                 <p>از چهره‌های محبوب موسیقی پاپ</p>
+                <a class="image-source"
+                   href="https://commons.wikimedia.org/wiki/File:Sattar.jpg"
+                   target="_blank" rel="noopener">
+                   منبع تصویر
+                </a>
+            </article>
 
-            </div>
-
-
-            <!-- ابی -->
-
-            <div class="artist" data-artist="ebi">
-
+            <article class="artist" data-artist="ebi">
                 <img
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Ebi%20Singer.jpg"
-                    alt="ابی"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Ebi_in_2021.jpg"
+                    alt="تصویر ابی"
+                    loading="lazy"
                 >
-
                 <h3>ابی</h3>
-
                 <p>صدای پرقدرت موسیقی ایران</p>
+                <a class="image-source"
+                   href="https://commons.wikimedia.org/wiki/Category:Ebi"
+                   target="_blank" rel="noopener">
+                   منبع تصویر
+                </a>
+            </article>
 
-            </div>
-
-
-            <!-- فریدون فروغی -->
-
-            <div class="artist" data-artist="fereydoon">
-
+            <article class="artist" data-artist="fereydoon">
                 <img
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Fereydoun%20Foroughi.jpg"
-                    alt="فریدون فروغی"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/%DA%AF%DB%8C%D8%AA%DB%8C_%D9%BE%D8%A7%D8%B4%D8%A7%DB%8C%DB%8C_%D9%88_%D9%81%D8%B1%DB%8C%D8%AF%D9%88%D9%86_%D9%81%D8%B1%D9%88%D8%BA%DB%8C.jpg"
+                    alt="تصویر فریدون فروغی"
+                    loading="lazy"
                 >
-
                 <h3>فریدون فروغی</h3>
-
                 <p>صدایی متفاوت و ماندگار</p>
+                <a class="image-source"
+                   href="https://commons.wikimedia.org/wiki/Category:Fereydoon_Forooghi"
+                   target="_blank" rel="noopener">
+                   منبع تصویر
+                </a>
+            </article>
 
-            </div>
-
-
-            <!-- فرهاد مهراد -->
-
-            <div class="artist" data-artist="farhad">
-
+            <article class="artist" data-artist="farhad">
                 <img
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Farhad%20Mehrad.jpg"
-                    alt="فرهاد مهراد"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Farhad_Mehrad.jpg"
+                    alt="تصویر فرهاد مهراد"
+                    loading="lazy"
                 >
-
                 <h3>فرهاد مهراد</h3>
-
                 <p>هنرمند موسیقی اجتماعی</p>
-
-            </div>
-
+                <a class="image-source"
+                   href="https://commons.wikimedia.org/wiki/File:Farhad_Mehrad.jpg"
+                   target="_blank" rel="noopener">
+                   منبع تصویر
+                </a>
+            </article>
 
         </div>
 
@@ -361,10 +368,7 @@ footer strong {
         </div>
 
     </main>
-
 </section>
-
-
 <!-- صفحه اختصاصی خواننده -->
 
 <section id="artistPage" class="page">
@@ -384,12 +388,9 @@ footer strong {
 
         <h1 id="artistName"></h1>
 
-        <h2 class="section-title">
-            زندگی‌نامه
-        </h2>
+        <h2 class="section-title">زندگی‌نامه</h2>
 
         <p id="artistBio"></p>
-
 
         <div class="song-box">
 
@@ -401,74 +402,62 @@ footer strong {
                 مرورگر شما از پخش صوت پشتیبانی نمی‌کند.
             </audio>
 
-            <p id="audioMessage"></p>
+            <p id="audioMessage">
+                برای پخش آهنگ، دکمه پخش را بزنید.
+            </p>
 
         </div>
 
     </div>
 
 </section>
-<script>
 
-// اطلاعات خوانندگان سایت غم‌خونه
+
+<!-- اطلاعات خوانندگان -->
+
+<script>
 
 const artists = {
 
     dariush: {
         name: "داریوش اقبالی",
-        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dariush%20Eghbali.jpg",
-
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dariush_Eghbali.jpg",
         bio: `داریوش اقبالی در ۱۵ بهمن ۱۳۲۹ در تهران متولد شد.
 
-او یکی از مشهورترین خوانندگان موسیقی پاپ ایران است. صدای خاص و احساسی او باعث شده به یکی از چهره‌های ماندگار موسیقی ایران تبدیل شود.
-
-داریوش با ترانه‌های اجتماعی و عاشقانه شناخته می‌شود.
+او یکی از چهره‌های شناخته‌شده موسیقی پاپ ایران است. صدای خاص و آثار اجتماعی و عاشقانه‌اش باعث ماندگاری او در موسیقی ایران شده است.
 
 از آثار معروف او می‌توان به فریاد زیر آب، بوی خوب گندم و دستای تو اشاره کرد.`,
-
         song: "فریاد زیر آب",
         file: "songs/faryad-zire-ab.mp3"
     },
 
-
     sattar: {
         name: "ستار",
-        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sattar%20Singer.jpg",
-
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sattar.jpg",
         bio: `ستار در ۲۸ آبان ۱۳۲۸ در تهران متولد شد.
 
 او از خوانندگان محبوب موسیقی پاپ ایران است و با صدای گرم و سبک خاص خود شناخته می‌شود.
 
-در طول فعالیت هنری خود آثار عاشقانه و خاطره‌انگیز زیادی اجرا کرده است.
-
 از آثار معروف او می‌توان به شازده خانم، گل سنگم و خانه به دوش اشاره کرد.`,
-
         song: "شازده خانم",
         file: "songs/shazdeh-khanom.mp3"
     },
 
-
     ebi: {
         name: "ابی",
-        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ebi%20Singer.jpg",
-
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ebi_in_2021.jpg",
         bio: `ابراهیم حامدی معروف به ابی در ۲۹ خرداد ۱۳۲۸ در تهران متولد شد.
 
 او یکی از خوانندگان مشهور موسیقی پاپ ایران است و به دلیل صدای قدرتمند خود شناخته می‌شود.
 
-ابی در طول سال‌های فعالیت هنری خود آثار ماندگاری منتشر کرده است.
-
 از آثار شناخته‌شده او می‌توان به شب‌زده، خلیج و ستاره‌های سربی اشاره کرد.`,
-
         song: "قرمزی لبای تو",
         file: "songs/ghermezi-labaye-to.mp3"
     },
 
-
     fereydoon: {
         name: "فریدون فروغی",
-        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Fereydoun%20Foroughi.jpg",
-
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Fereydoun_Foroughi.jpg",
         bio: `فریدون فروغی در ۹ بهمن ۱۳۲۹ در تهران متولد شد.
 
 او خواننده، آهنگساز و نوازنده ایرانی بود که با صدای متفاوت خود شناخته می‌شد.
@@ -476,16 +465,13 @@ const artists = {
 از آثار معروف او می‌توان به نیاز، آدمک و قوزک پا اشاره کرد.
 
 او در ۱۳ مهر ۱۳۸۰ درگذشت.`,
-
         song: "نیاز",
         file: "songs/niaz.mp3"
     },
 
-
     farhad: {
         name: "فرهاد مهراد",
-        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Farhad%20Mehrad.jpg",
-
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Farhad_Mehrad.jpg",
         bio: `فرهاد مهراد در ۲۹ دی ۱۳۲۲ در تهران متولد شد.
 
 او خواننده و آهنگساز ایرانی بود و به خاطر صدای خاص و آثار اجتماعی و احساسی خود شهرت داشت.
@@ -493,7 +479,6 @@ const artists = {
 از آثار معروف او می‌توان به مرد تنها، جمعه و بوی عیدی اشاره کرد.
 
 او در ۹ شهریور ۱۳۸۱ درگذشت.`,
-
         song: "مرد تنها",
         file: "songs/mard-tanha.mp3"
     }
@@ -501,10 +486,11 @@ const artists = {
 };
 
 </script>
-// =====================================
-// نمایش صفحات سایت
-// =====================================
+<!-- کدهای اجرایی سایت -->
 
+<script>
+
+// نمایش صفحه موردنظر
 function showPage(pageId) {
 
     document.querySelectorAll(".page").forEach(page => {
@@ -517,12 +503,9 @@ function showPage(pageId) {
         page.classList.add("active");
     }
 
-    // توقف آهنگ هنگام خروج از صفحه خواننده
-
+    // توقف آهنگ هنگام برگشت به خانه
     if (pageId !== "artistPage") {
-
         const audio = document.getElementById("audioPlayer");
-
         audio.pause();
         audio.removeAttribute("src");
         audio.load();
@@ -535,10 +518,7 @@ function showPage(pageId) {
 }
 
 
-// =====================================
-// نمایش صفحه اختصاصی خواننده
-// =====================================
-
+// نمایش صفحه خواننده
 function showArtist(id) {
 
     const artist = artists[id];
@@ -567,24 +547,19 @@ function showArtist(id) {
     audio.load();
 
     document.getElementById("audioMessage").textContent =
-        "برای پخش آهنگ، دکمه پخش را بزنید.";
+        "برای پخش آهنگ دکمه پخش را بزنید.";
 
     showPage("artistPage");
 }
 
 
-// =====================================
-// فعال‌سازی کلیک روی کارت‌ها و دکمه‌ها
-// =====================================
-
+// مدیریت کلیک‌ها
 document.addEventListener("click", function(event) {
 
     const artistCard = event.target.closest("[data-artist]");
 
     if (artistCard) {
-
         showArtist(artistCard.dataset.artist);
-
         return;
     }
 
@@ -618,10 +593,7 @@ document.addEventListener("click", function(event) {
 });
 
 
-// =====================================
 // جست‌وجوی خوانندگان
-// =====================================
-
 const searchInput = document.getElementById("search");
 
 searchInput.addEventListener("input", function() {
@@ -651,7 +623,9 @@ searchInput.addEventListener("input", function() {
         found === 0 ? "block" : "none";
 
 });
-    </script>
+
+</script>
+
 
 <!-- پایین سایت -->
 
