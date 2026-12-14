@@ -16,57 +16,56 @@
 
 body {
     font-family: 'Vazirmatn', sans-serif;
-    background: #10131d;
+    background: #111522;
     color: #fff;
 }
 
 header {
-    background: #191e2c;
+    background: #1b2030;
     padding: 20px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
-    border-bottom: 2px solid #e94d78;
+    border-bottom: 2px solid #ec648a;
 }
 
 .logo {
     font-size: 30px;
     font-weight: 900;
-    color: #ff6b91;
+    color: #ff7096;
 }
 
 .logo span {
-    color: #f5d76e;
+    color: #f6d875;
 }
 
 nav a {
-    color: white;
     text-decoration: none;
+    color: white;
     margin: 0 10px;
     font-size: 14px;
 }
 
 nav a:hover {
-    color: #ff6b91;
+    color: #ff7096;
 }
 
 .hero {
-    min-height: 370px;
-    padding: 80px 20px;
     text-align: center;
-    background: linear-gradient(135deg,#252c46,#8b315d,#d65b78);
+    padding: 85px 20px;
+    background: linear-gradient(135deg,#263a53,#81415f,#df718a);
 }
 
 .hero h1 {
-    font-size: 42px;
+    font-size: 38px;
     margin-bottom: 15px;
 }
 
 .hero p {
-    font-size: 17px;
     margin-bottom: 25px;
+    color: #fff2f5;
 }
 
 .search {
@@ -74,13 +73,14 @@ nav a:hover {
     max-width: 500px;
     padding: 15px 20px;
     border: none;
+    outline: none;
     border-radius: 30px;
     font-family: inherit;
-    outline: none;
+    font-size: 15px;
 }
 
 .container {
-    width: 88%;
+    width: 90%;
     max-width: 1200px;
     margin: 45px auto;
 }
@@ -88,8 +88,8 @@ nav a:hover {
 .section-title {
     font-size: 25px;
     margin-bottom: 25px;
-    border-right: 5px solid #ff6b91;
-    padding-right: 12px;
+    border-right: 5px solid #ff7096;
+    padding-right: 13px;
 }
 
 .artists {
@@ -99,54 +99,38 @@ nav a:hover {
 }
 
 .artist {
-    background: #1c2232;
+    background: #20283a;
     border-radius: 18px;
     overflow: hidden;
     cursor: pointer;
     transition: .3s;
-    border: 1px solid #30394e;
+    border: 1px solid #354057;
 }
 
 .artist:hover {
-    transform: translateY(-8px);
-    border-color: #ff6b91;
+    transform: translateY(-7px);
+    border-color: #ff7096;
 }
 
 .artist img {
     width: 100%;
-    height: 230px;
+    height: 245px;
     object-fit: cover;
-    background: #30394e;
+    display: block;
 }
 
 .artist h3 {
-    padding: 15px;
+    color: #ff9bb5;
     text-align: center;
-    color: #ffb1c6;
+    padding: 15px 10px 5px;
+    font-size: 19px;
 }
 
 .artist p {
+    color: #bdc5d5;
     text-align: center;
-    padding: 0 10px 15px;
-    color: #b7bfd0;
+    padding: 5px 10px 18px;
     font-size: 13px;
-}
-
-button {
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-}
-
-.btn {
-    background: #ff638c;
-    color: white;
-    padding: 11px 22px;
-    border-radius: 25px;
-}
-
-.btn:hover {
-    background: #e83d70;
 }
 
 .page {
@@ -158,93 +142,125 @@ button {
 }
 
 .profile {
-    background: #1c2232;
+    background: #20283a;
+    border: 1px solid #354057;
     padding: 30px;
     border-radius: 20px;
-    margin-top: 35px;
 }
 
-.profile img {
-    width: 220px;
-    height: 240px;
+.profile-img {
+    width: 270px;
+    height: 300px;
     object-fit: cover;
-    border-radius: 15px;
+    border-radius: 16px;
     float: left;
-    margin: 0 0 20px 25px;
+    margin: 0 0 25px 25px;
 }
 
 .profile h1 {
-    color: #ff8dab;
+    color: #ff8eac;
+    font-size: 30px;
     margin-bottom: 20px;
 }
 
 .profile p {
-    color: #d3d8e4;
-    line-height: 2.3;
+    line-height: 2.4;
+    color: #dce1ec;
+    font-size: 15px;
 }
 
-.song-list {
-    margin-top: 35px;
+.info {
     clear: both;
+    padding-top: 25px;
 }
 
-.song {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    background: #272e40;
-    padding: 15px;
-    margin: 12px 0;
-    border-radius: 12px;
-    flex-wrap: wrap;
-}
-
-.song span {
-    color: #fff;
-}
-
-.player {
-    background: #191e2c;
+.song-box {
+    background: #303b52;
+    border-radius: 16px;
     padding: 25px;
-    border-radius: 15px;
     margin-top: 25px;
+}
+
+.song-box h2 {
+    color: #ffd879;
+    margin-bottom: 15px;
+}
+
+.song-name {
+    font-size: 19px;
+    color: #ffb1c5;
+    margin-bottom: 15px;
+}
+
+.play-btn {
+    background: #f05e87;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.play-btn:hover {
+    background: #d83f70;
 }
 
 audio {
     width: 100%;
-    margin-top: 15px;
+    margin-top: 20px;
 }
 
-.back {
+.back-btn {
+    background: #f5d875;
+    color: #20283a;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    font-family: inherit;
     margin-top: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.about {
+    background: #20283a;
+    padding: 35px;
+    border-radius: 20px;
+    line-height: 2.5;
 }
 
 footer {
-    background: #191e2c;
+    background: #1b2030;
     text-align: center;
-    padding: 35px;
-    color: #aaa;
+    padding: 35px 15px;
     margin-top: 60px;
+    color: #b7bfd0;
+    border-top: 2px solid #e65d85;
 }
 
 footer strong {
-    color: #ff6b91;
+    color: #ff799c;
 }
 
-@media(max-width:600px) {
-    .hero h1 {
-        font-size: 29px;
-    }
-
+@media(max-width:650px) {
     header {
         justify-content: center;
     }
 
-    .profile img {
+    .hero h1 {
+        font-size: 27px;
+    }
+    .profile-img {
         float: none;
         display: block;
-        margin: 0 auto 20px;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto 25px;
+    }
+
+    .profile h1 {
+        text-align: center;
     }
 }
 </style>
@@ -257,169 +273,433 @@ footer strong {
 
     <nav>
         <a href="#" onclick="home();return false;">خانه</a>
-        <a href="#artists">خوانندگان</a>
+        <a href="#artists" onclick="home();return false;">خوانندگان</a>
         <a href="#" onclick="about();return false;">درباره ما</a>
     </nav>
 </header>
 
+
+<!-- صفحه اصلی -->
+
 <div id="homePage" class="page active">
- <section class="hero">
-    <h1>به دنیای موسیقی ماندگار خوش آمدید</h1>
-    <p>جایی برای زنده نگه داشتن صدای هنرمندان بزرگ ایران</p>
 
-    <input class="search" id="search"
-    type="text" placeholder="نام خواننده را جست‌وجو کن..."
-    oninput="searchArtists()">
-</section>
+    <section class="hero">
+        <h1>به غم‌خونه خوش آمدید ❤️</h1>
+        <p>دنیای صدای ماندگار و خاطره‌انگیز موسیقی ایران</p>
 
-<div class="container" id="artists">
+        <input
+            class="search"
+            id="search"
+            type="text"
+            placeholder="نام خواننده را جست‌وجو کن..."
+            oninput="searchArtists()"
+        >
+    </section>
 
-    <h2 class="section-title">خوانندگان ماندگار ایران</h2>
+    <div class="container" id="artists">
 
-    <div class="artists" id="artistList">
+        <h2 class="section-title">هنرمندان ماندگار ایران</h2>
 
-        <div class="artist" data-name="داریوش اقبالی" onclick="showArtist('dariush')">
-            <img src="https://placehold.co/500x400/29243b/ffffff?text=Dariush" alt="داریوش">
-            <h3>داریوش اقبالی</h3>
-            <p>صدایی ماندگار در موسیقی ایران</p>
+        <div class="artists">
+
+            <div class="artist"
+            data-name="داریوش اقبالی"
+            onclick="showArtist('dariush')">
+
+                <img
+                src="https://i.iranintl.com/images/rdk9umy0/production/149b7423c3a8c69a3dee1f8c8236b588753442e4-438x407.jpg?auto=format&fit=max&h=576&q=80&rect=16%2C0%2C407%2C407&w=576"
+                alt="داریوش اقبالی">
+
+                <h3>داریوش اقبالی</h3>
+                <p>صدایی ماندگار و خاطره‌انگیز</p>
+            </div>
+
+
+            <div class="artist"
+            data-name="ستار"
+            onclick="showArtist('sattar')">
+
+                <img
+                src="https://3.bp.blogspot.com/-hyoxgQn-VLs/TjO1TDkxmhI/AAAAAAAAAXE/owcdMI4Y4tA/s1600/Sattarwall.jpg"
+                alt="ستار">
+
+                <h3>ستار</h3>
+                <p>از چهره‌های محبوب موسیقی پاپ</p>
+            </div>
+
+
+            <div class="artist"
+            data-name="ابی"
+            onclick="showArtist('ebi')">
+
+                <img
+                src="https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/62/60/c2/6260c24b-b371-1479-9ca2-9b5e2a00b6fc/pr_source.png/486x486bb.png"
+                alt="ابی">
+
+                <h3>ابی</h3>
+                <p>صدای قدرتمند موسیقی ایران</p>
+            </div>
+
+
+            <div class="artist"
+            data-name="فریدون فروغی"
+            onclick="showArtist('foroughi')">
+
+                <img
+                src="https://i1.sndcdn.com/artworks-000095891636-xkmlbc-t500x500.jpg"
+                alt="فریدون فروغی">
+
+                <h3>فریدون فروغی</h3>
+                <p>صدایی متفاوت و فراموش‌نشدنی</p>
+            </div>
+
+
+            <div class="artist"
+            data-name="فرهاد مهراد"
+            onclick="showArtist('farhad')">
+
+                <img
+                src="https://i.pinimg.com/474x/93/21/ab/9321ab54fad1b6a4a056af26200f622f.jpg"
+                alt="فرهاد مهراد">
+
+                <h3>فرهاد مهراد</h3>
+                <p>هنرمند ماندگار موسیقی ایران</p>
+            </div>
+
         </div>
-
-        <div class="artist" data-name="ستار" onclick="showArtist('sattar')">
-            <img src="https://placehold.co/500x400/29354b/ffffff?text=Sattar" alt="ستار">
-            <h3>ستار</h3>
-            <p>خواننده محبوب موسیقی پاپ</p>
-        </div>
-
-        <div class="artist" data-name="ابی" onclick="showArtist('ebi')">
-            <img src="https://placehold.co/500x400/453044/ffffff?text=Ebi" alt="ابی">
-            <h3>ابی</h3>
-            <p>یکی از صداهای شناخته‌شده ایران</p>
-        </div>
-
-        <div class="artist" data-name="فریدون فروغی" onclick="showArtist('foroughi')">
-            <img src="https://placehold.co/500x400/293d3a/ffffff?text=Foroughi" alt="فریدون فروغی">
-            <h3>فریدون فروغی</h3>
-            <p>صدایی خاص و فراموش‌نشدنی</p>
-        </div>
-
-        <div class="artist" data-name="فرهاد مهراد" onclick="showArtist('farhad')">
-            <img src="https://placehold.co/500x400/343447/ffffff?text=Farhad" alt="فرهاد">
-            <h3>فرهاد مهراد</h3>
-            <p>هنرمند و خواننده ماندگار</p>
-        </div>
-
     </div>
 </div>
-</div>
+
+
+<!-- صفحه اختصاصی خواننده -->
 
 <div id="artistPage" class="page">
+
     <div class="container">
 
         <div class="profile">
-            <img id="artistImage" src="" alt="تصویر خواننده">
+
+            <img
+                id="artistImage"
+                class="profile-img"
+                src=""
+                alt="تصویر خواننده"
+            >
 
             <h1 id="artistName"></h1>
 
             <p id="artistBio"></p>
 
-            <div class="song-list">
-                <h2 class="section-title">آهنگ‌های این خواننده</h2>
-                <div id="songs"></div>
+            <div class="info">
+
+                <h2 class="section-title">آهنگ منتخب</h2>
+
+                <div class="song-box">
+
+                    <h2>🎧 موسیقی</h2>
+
+                    <div class="song-name" id="songName"></div>
+
+                    <button class="play-btn" onclick="playSong()">
+                        ▶ پخش آهنگ
+                    </button>
+
+                    <audio id="audioPlayer" controls></audio>
+
+                </div>
+
             </div>
 
-            <div class="player">
-                <h3 id="nowPlaying">هنوز آهنگی انتخاب نشده است</h3>
-                <audio id="audioPlayer" controls></audio>
-            </div>
+            <button class="back-btn" onclick="home()">
+                بازگشت به صفحه اصلی
+            </button>
 
-            <button class="btn back" onclick="home()">بازگشت به صفحه اصلی</button>
         </div>
-
     </div>
 </div>
 
-<div id="aboutPage" class="page">
+
+<!-- درباره ما -->
+    <div id="aboutPage" class="page">
+
     <div class="container">
-        <div class="profile">
-            <h1>درباره غم‌خونه</h1>
+
+        <div class="about">
+
+            <h1 style="color:#ff8eac">درباره غم‌خونه</h1>
+
             <p>
                 غم‌خونه فضایی برای معرفی خوانندگان ماندگار
                 موسیقی ایران است.
+
                 <br>
-                هدف ما آشنایی با زندگی هنرمندان،
-                آثار و خاطرات موسیقی ایرانی است.
+
+                در این سایت با زندگی‌نامه، آثار و خاطرات
+                هنرمندان بزرگ ایرانی آشنا می‌شوید.
+
                 <br><br>
-                طراحی و مدیریت سایت: علیرضا
+
+                هدف ما زنده نگه داشتن خاطرات موسیقی ایران است.
+
+                <br><br>
+
+                طراحی و مدیریت سایت: علیرضا قارزی ❤️
+
+                <br>
+
+                خراسان ایران
             </p>
-            <button class="btn back" onclick="home()">بازگشت</button>
+
         </div>
+
     </div>
 </div>
 
+
 <footer>
-    <p>ساخته شده با علاقه به موسیقی ایران ❤️</p>
-    <p>مدیریت سایت: <strong>علیرضا</strong></p>
-    <p>© تمامی حقوق طراحی محفوظ است.</p>
+    <p>ساخته شده با عشق به موسیقی ایران ❤️</p>
+    <p>مدیریت سایت: <strong>علیرضا قارزی</strong></p>
+    <p>© GhameKhooneh</p>
 </footer>
 
+
 <script>
+
+// اطلاعات پنج خواننده
 
 const artists = {
 
     dariush: {
         name: "داریوش اقبالی",
-        image: "https://placehold.co/500x400/29243b/ffffff?text=Dariush",
-        bio: "داریوش اقبالی از خوانندگان شناخته‌شده موسیقی ایران است. او با صدای خاص و آثار ماندگار خود در میان علاقه‌مندان موسیقی ایرانی جایگاه ویژه‌ای دارد.",
-        songs: ["فریاد زیر آب", "بوی گندم", "دنیای زندونی", "یاور همیشه مؤمن"]
+
+        image: "https://i.iranintl.com/images/rdk9umy0/production/149b7423c3a8c69a3dee1f8c8236b588753442e4-438x407.jpg?auto=format&fit=max&h=576&q=80&rect=16%2C0%2C407%2C407&w=576",
+
+        bio: "داریوش اقبالی در سال ۱۳۲۹ در میانه متولد شد. او یکی از شناخته‌شده‌ترین خوانندگان موسیقی پاپ ایران است. فعالیت حرفه‌ای او از جوانی آغاز شد و با صدای خاص و ترانه‌های اجتماعی و عاشقانه به شهرت رسید. از آثار شناخته‌شده او می‌توان به فریاد زیر آب، بوی گندم و یاور همیشه مؤمن اشاره کرد. داریوش علاوه بر موسیقی، در فعالیت‌های اجتماعی نیز حضور داشته است.",
+
+        song: "فریاد زیر آب",
+
+        file: "music/dariush.mp3"
     },
+
 
     sattar: {
         name: "ستار",
-        image: "https://placehold.co/500x400/29354b/ffffff?text=Sattar",
-        bio: "ستار از خوانندگان محبوب موسیقی پاپ ایران است که آثار متعددی در سبک‌های مختلف موسیقی اجرا کرده است.",
-        songs: ["شازده خانم", "گل سنگ", "همسفر", "عاشق"]
+
+        image: "https://3.bp.blogspot.com/-hyoxgQn-VLs/TjO1TDkxmhI/AAAAAAAAAXE/owcdMI4Y4tA/s1600/Sattarwall.jpg",
+
+        bio: "ستار با نام اصلی عبدالحسن ستارپور در سال ۱۳۲۸ در تهران متولد شد. او فعالیت هنری خود را از موسیقی سنتی آغاز کرد و سپس به یکی از خوانندگان محبوب موسیقی پاپ ایران تبدیل شد. صدای گرم و اجرای ترانه‌های عاشقانه از ویژگی‌های هنری اوست. ستار در طول فعالیت خود آثار فراوانی اجرا کرده و در میان علاقه‌مندان موسیقی ایرانی شناخته شده است.",
+
+        song: "شازده خانم",
+
+        file: "music/sattar.mp3"
     },
- ebi: {
+
+
+    ebi: {
         name: "ابی",
-        image: "https://placehold.co/500x400/453044/ffffff?text=Ebi",
-        bio: "ابی از چهره‌های مشهور موسیقی پاپ ایران است. صدای قدرتمند و اجراهای او طرفداران زیادی دارد.",
-        songs: ["خلیج", "پوست شیر", "شب‌زده", "کی اشکاتو پاک می‌کنه"]
+
+        image: "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/62/60/c2/6260c24b-b371-1479-9ca2-9b5e2a00b6fc/pr_source.png/486x486bb.png",
+
+        bio: "ابراهیم حامدی معروف به ابی در سال ۱۳۲۹ در تهران متولد شد. او از خوانندگان مشهور موسیقی پاپ ایران است. ابی فعالیت هنری خود را در گروه‌های موسیقی آغاز کرد و بعدها به صورت مستقل به فعالیت ادامه داد. صدای قدرتمند و اجرای ترانه‌های عاشقانه و اجتماعی از ویژگی‌های آثار اوست. او در طول سال‌های فعالیت خود طرفداران بسیاری در ایران و خارج از کشور پیدا کرده است.",
+
+        song: "قرمزی لبای تو",
+
+        file: "music/ebi.mp3"
     },
+
 
     foroughi: {
         name: "فریدون فروغی",
-        image: "https://placehold.co/500x400/293d3a/ffffff?text=Foroughi",
-        bio: "فریدون فروغی خواننده و آهنگساز ایرانی بود که با صدای متفاوت و آثار ماندگار خود شناخته می‌شود.",
-        songs: ["قوزک پا", "نیاز", "آدمک", "زندون دل"]
+
+        image: "https://i1.sndcdn.com/artworks-000095891636-xkmlbc-t500x500.jpg",
+
+        bio: "فریدون فروغی در سال ۱۳۲۹ در تهران متولد شد. او خواننده، آهنگساز و نوازنده ایرانی بود. سبک موسیقی او تحت تأثیر بلوز و راک قرار داشت. صدای متفاوت و اجرای احساسی او باعث شد جایگاه ویژه‌ای در موسیقی ایران پیدا کند. از آثار شناخته‌شده او می‌توان به قوزک پا، نیاز و آدمک اشاره کرد. فریدون فروغی در سال ۱۳۸۰ درگذشت.",
+
+        song: "نیاز",
+
+        file: "music/foroughi.mp3"
     },
+
 
     farhad: {
         name: "فرهاد مهراد",
-        image: "https://placehold.co/500x400/343447/ffffff?text=Farhad",
-        bio: "فرهاد مهراد خواننده و آهنگساز ایرانی بود که با صدای خاص و آثار تأثیرگذار خود در تاریخ موسیقی ایران ماندگار شد.",
-        songs: ["جمعه", "مرد تنها", "بوی عیدی", "کودکانه"]
+
+        image: "https://i.pinimg.com/474x/93/21/ab/9321ab54fad1b6a4a056af26200f622f.jpg",
+
+        bio: "فرهاد مهراد در سال ۱۳۲۲ در تهران متولد شد. او خواننده، آهنگساز و نوازنده ایرانی بود و از چهره‌های مهم موسیقی راک و پاپ ایران به شمار می‌رود. فرهاد از جوانی به موسیقی علاقه داشت و فعالیت هنری خود را با گروه‌های موسیقی آغاز کرد. ترانه جمعه از آثار شناخته‌شده اوست. صدای خاص و اجرای متفاوتش باعث ماندگاری او در تاریخ موسیقی ایران شد. فرهاد در سال ۱۳۸۱ درگذشت.",
+
+        song: "جمعه",
+
+        file: "music/farhad.mp3"
     }
 
 };
 
-function hidePages() {
+
+let currentArtist = null;
+
+
+// صفحه اصلی
+
+function home() {
+
     document.querySelectorAll(".page").forEach(page => {
         page.classList.remove("active");
     });
-}
+
+    document.getElementById("homePage").classList.add("active");
+    <div id="aboutPage" class="page">
+
+    <div class="container">
+
+        <div class="about">
+
+            <h1 style="color:#ff8eac">درباره غم‌خونه</h1>
+
+            <p>
+                غم‌خونه فضایی برای معرفی خوانندگان ماندگار
+                موسیقی ایران است.
+
+                <br>
+
+                در این سایت با زندگی‌نامه، آثار و خاطرات
+                هنرمندان بزرگ ایرانی آشنا می‌شوید.
+
+                <br><br>
+
+                هدف ما زنده نگه داشتن خاطرات موسیقی ایران است.
+
+                <br><br>
+
+                طراحی و مدیریت سایت: علیرضا قارزی ❤️
+
+                <br>
+
+                خراسان ایران
+            </p>
+
+        </div>
+
+    </div>
+</div>
+
+
+<footer>
+    <p>ساخته شده با عشق به موسیقی ایران ❤️</p>
+    <p>مدیریت سایت: <strong>علیرضا قارزی</strong></p>
+    <p>© GhameKhooneh</p>
+</footer>
+
+
+<script>
+
+// اطلاعات پنج خواننده
+
+const artists = {
+
+    dariush: {
+        name: "داریوش اقبالی",
+
+        image: "https://i.iranintl.com/images/rdk9umy0/production/149b7423c3a8c69a3dee1f8c8236b588753442e4-438x407.jpg?auto=format&fit=max&h=576&q=80&rect=16%2C0%2C407%2C407&w=576",
+
+        bio: "داریوش اقبالی در سال ۱۳۲۹ در میانه متولد شد. او یکی از شناخته‌شده‌ترین خوانندگان موسیقی پاپ ایران است. فعالیت حرفه‌ای او از جوانی آغاز شد و با صدای خاص و ترانه‌های اجتماعی و عاشقانه به شهرت رسید. از آثار شناخته‌شده او می‌توان به فریاد زیر آب، بوی گندم و یاور همیشه مؤمن اشاره کرد. داریوش علاوه بر موسیقی، در فعالیت‌های اجتماعی نیز حضور داشته است.",
+
+        song: "فریاد زیر آب",
+
+        file: "music/dariush.mp3"
+    },
+
+
+    sattar: {
+        name: "ستار",
+
+        image: "https://3.bp.blogspot.com/-hyoxgQn-VLs/TjO1TDkxmhI/AAAAAAAAAXE/owcdMI4Y4tA/s1600/Sattarwall.jpg",
+
+        bio: "ستار با نام اصلی عبدالحسن ستارپور در سال ۱۳۲۸ در تهران متولد شد. او فعالیت هنری خود را از موسیقی سنتی آغاز کرد و سپس به یکی از خوانندگان محبوب موسیقی پاپ ایران تبدیل شد. صدای گرم و اجرای ترانه‌های عاشقانه از ویژگی‌های هنری اوست. ستار در طول فعالیت خود آثار فراوانی اجرا کرده و در میان علاقه‌مندان موسیقی ایرانی شناخته شده است.",
+
+        song: "شازده خانم",
+
+        file: "music/sattar.mp3"
+    },
+
+
+    ebi: {
+        name: "ابی",
+
+        image: "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/62/60/c2/6260c24b-b371-1479-9ca2-9b5e2a00b6fc/pr_source.png/486x486bb.png",
+
+        bio: "ابراهیم حامدی معروف به ابی در سال ۱۳۲۹ در تهران متولد شد. او از خوانندگان مشهور موسیقی پاپ ایران است. ابی فعالیت هنری خود را در گروه‌های موسیقی آغاز کرد و بعدها به صورت مستقل به فعالیت ادامه داد. صدای قدرتمند و اجرای ترانه‌های عاشقانه و اجتماعی از ویژگی‌های آثار اوست. او در طول سال‌های فعالیت خود طرفداران بسیاری در ایران و خارج از کشور پیدا کرده است.",
+
+        song: "قرمزی لبای تو",
+
+        file: "music/ebi.mp3"
+    },
+
+
+    foroughi: {
+        name: "فریدون فروغی",
+
+        image: "https://i1.sndcdn.com/artworks-000095891636-xkmlbc-t500x500.jpg",
+
+        bio: "فریدون فروغی در سال ۱۳۲۹ در تهران متولد شد. او خواننده، آهنگساز و نوازنده ایرانی بود. سبک موسیقی او تحت تأثیر بلوز و راک قرار داشت. صدای متفاوت و اجرای احساسی او باعث شد جایگاه ویژه‌ای در موسیقی ایران پیدا کند. از آثار شناخته‌شده او می‌توان به قوزک پا، نیاز و آدمک اشاره کرد. فریدون فروغی در سال ۱۳۸۰ درگذشت.",
+
+        song: "نیاز",
+
+        file: "music/foroughi.mp3"
+    },
+
+
+    farhad: {
+        name: "فرهاد مهراد",
+
+        image: "https://i.pinimg.com/474x/93/21/ab/9321ab54fad1b6a4a056af26200f622f.jpg",
+
+        bio: "فرهاد مهراد در سال ۱۳۲۲ در تهران متولد شد. او خواننده، آهنگساز و نوازنده ایرانی بود و از چهره‌های مهم موسیقی راک و پاپ ایران به شمار می‌رود. فرهاد از جوانی به موسیقی علاقه داشت و فعالیت هنری خود را با گروه‌های موسیقی آغاز کرد. ترانه جمعه از آثار شناخته‌شده اوست. صدای خاص و اجرای متفاوتش باعث ماندگاری او در تاریخ موسیقی ایران شد. فرهاد در سال ۱۳۸۱ درگذشت.",
+
+        song: "جمعه",
+
+        file: "music/farhad.mp3"
+    }
+
+};
+
+
+let currentArtist = null;
+
+
+// صفحه اصلی
 
 function home() {
-    hidePages();
-    document.getElementById("homePage").classList.add("active");
-    document.getElementById("audioPlayer").pause();
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("homePage").classList.add("active")
+    const audio = document.getElementById("audioPlayer");
+
+    audio.pause();
+    audio.src = "";
+
     window.scrollTo(0,0);
 }
 
+
+// درباره ما
+
 function about() {
-    hidePages();
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
     document.getElementById("aboutPage").classList.add("active");
+
     window.scrollTo(0,0);
 }
+
+
+// صفحه خواننده
 
 function showArtist(id) {
 
@@ -427,77 +707,62 @@ function showArtist(id) {
 
     if (!artist) return;
 
-    hidePages();
+    currentArtist = artist;
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
 
     document.getElementById("artistPage").classList.add("active");
 
     document.getElementById("artistName").textContent = artist.name;
+
     document.getElementById("artistBio").textContent = artist.bio;
+
     document.getElementById("artistImage").src = artist.image;
 
-    document.getElementById("audioPlayer").pause();
-    document.getElementById("audioPlayer").src = "";
+    document.getElementById("songName").textContent = artist.song;
 
-    document.getElementById("nowPlaying").textContent =
-        "هنوز آهنگی انتخاب نشده است";
+    const audio = document.getElementById("audioPlayer");
 
-    const songs = document.getElementById("songs");
-    songs.innerHTML = "";
-
-    artist.songs.forEach((song, index) => {
-
-        const div = document.createElement("div");
-        div.className = "song";
-
-        const title = document.createElement("span");
-        title.textContent = (index + 1) + ". " + song;
-
-        const button = document.createElement("button");
-        button.className = "btn";
-        button.textContent = "انتخاب آهنگ";
-
-        button.onclick = () => {
-            playSong(id, song);
-        };
-
-        div.appendChild(title);
-        div.appendChild(button);
-
-        songs.appendChild(div);
-
-    });
+    audio.pause();
+    audio.src = "";
+    audio.load();
 
     window.scrollTo(0,0);
 }
 
-function playSong(id, song) {
+
+// پخش آهنگ
+
+function playSong() {
+
+    if (!currentArtist) return;
 
     const audio = document.getElementById("audioPlayer");
 
-    const file = "music/" + id + "/" + song + ".mp3";
-
-    audio.src = file;
-
-    document.getElementById("nowPlaying").textContent =
-        "در حال پخش: " + song;
+    audio.src = currentArtist.file;
 
     audio.play().catch(() => {
-        alert("فایل آهنگ پیدا نشد! ابتدا فایل MP3 را در پوشه مربوطه قرار بده.");
+        alert("فایل آهنگ هنوز آپلود نشده است. ابتدا فایل MP3 را در پوشه music قرار بده.");
     });
-
 }
+
+
+// جست‌وجوی خوانندگان
 
 function searchArtists() {
 
     const value = document.getElementById("search")
-    .value.trim().toLowerCase();
+        .value.trim().toLowerCase();
 
     document.querySelectorAll(".artist").forEach(card => {
 
         const name = card.dataset.name.toLowerCase();
 
         card.style.display = name.includes(value)
-        ? "block" : "none";
+            ? "block"
+            : "none";
 
     });
 
