@@ -3,403 +3,356 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>غم‌خونه | خانه صدای خاطره‌ها</title>
+<title>غم‌خونه | دنیای موسیقی ماندگار</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --green:#245c46;
-  --dark:#173d30;
-  --orange:#df8747;
-  --cream:#faf6ed;
-  --white:#fff;
-  --text:#28352f;
-  --muted:#777f77;
-  --border:#e9e3d8;
+:root{
+ --green:#245c46;
+ --dark:#173d30;
+ --orange:#df8747;
+ --cream:#faf6ed;
+ --white:#fff;
+ --text:#28352f;
+ --muted:#777f77;
+ --border:#e9e3d8;
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+ font-family:Vazirmatn,sans-serif;
+ background:var(--cream);
+ color:var(--text);
+ line-height:2;
 }
 
-html {
-  scroll-behavior:smooth;
+button,input{font-family:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+header{
+ background:white;
+ border-bottom:1px solid var(--border);
+ position:sticky;
+ top:0;
+ z-index:100;
 }
 
-body {
-  font-family:'Vazirmatn',sans-serif;
-  background:var(--cream);
-  color:var(--text);
-  line-height:2;
+.navbar{
+ max-width:1150px;
+ margin:auto;
+ padding:12px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
 }
 
-button,a {
-  font-family:inherit;
+.logo{
+ font-size:27px;
+ font-weight:800;
+ color:var(--green);
 }
 
-button {
-  cursor:pointer;
+.logo span{color:var(--orange)}
+
+.nav-links{
+ display:flex;
+ gap:20px;
+ align-items:center;
 }
 
-a {
-  text-decoration:none;
-  color:inherit;
+.nav-links button{
+ background:none;
+ border:0;
+ color:var(--text);
+ font-size:14px;
 }
 
-header {
-  background:white;
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  z-index:100;
+.nav-links button:hover{color:var(--orange)}
+
+.telegram-link{
+ background:var(--green);
+ color:white;
+ padding:8px 15px;
+ border-radius:8px;
+ font-size:13px;
 }
 
-.navbar {
-  max-width:1150px;
-  margin:auto;
-  padding:12px 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
+.hero{
+ max-width:1150px;
+ margin:35px auto;
+ padding:65px 35px;
+ background:var(--dark);
+ color:white;
+ border-radius:18px;
+ position:relative;
+ overflow:hidden;
 }
 
-.logo {
-  font-size:27px;
-  font-weight:800;
-  color:var(--green);
+.hero:after{
+ content:"♫";
+ position:absolute;
+ left:35px;
+ top:-65px;
+ font-size:230px;
+ color:rgba(255,255,255,.07);
 }
 
-.logo span {
-  color:var(--orange);
+.hero-content{
+ position:relative;
+ z-index:2;
+ max-width:650px;
 }
 
-.nav-links {
-  display:flex;
-  align-items:center;
-  gap:20px;
+.hero small{color:#efb77d}
+
+.hero h1{
+ font-size:36px;
+ margin:12px 0;
+ line-height:1.7;
 }
 
-.nav-links button {
-  background:none;
-  border:0;
-  color:var(--text);
-  font-size:14px;
+.hero p{
+ color:#e1e9e2;
+ font-size:15px;
 }
 
-.nav-links button:hover {
-  color:var(--orange);
+.hero-button{
+ display:inline-block;
+ margin-top:23px;
+ background:var(--orange);
+ color:white;
+ padding:10px 24px;
+ border:0;
+ border-radius:8px;
 }
 
-.telegram-link {
-  background:var(--green);
-  color:white;
-  padding:8px 15px;
-  border-radius:8px;
-  font-size:13px;
+.container{
+ max-width:1150px;
+ margin:auto;
+ padding:0 20px;
 }
 
-.hero {
-  max-width:1150px;
-  margin:35px auto;
-  padding:65px 35px;
-  background:var(--dark);
-  color:white;
-  border-radius:18px;
-  position:relative;
-  overflow:hidden;
+.section-title{margin:35px 0 20px}
+
+.section-title h2{
+ font-size:25px;
+ color:var(--dark);
 }
 
-.hero::after {
-  content:"♫";
-  position:absolute;
-  left:40px;
-  top:-65px;
-  font-size:230px;
-  color:rgba(255,255,255,.07);
+.section-title p{
+ font-size:13px;
+ color:var(--muted);
 }
 
-.hero-content {
-  position:relative;
-  z-index:2;
-  max-width:650px;
+.search-box{margin:20px 0 25px}
+
+.search-box input{
+ width:100%;
+ padding:14px 18px;
+ border:1px solid var(--border);
+ border-radius:10px;
+ background:white;
+ font-size:14px;
+ outline:none;
 }
 
-.hero small {
-  color:#efb77d;
+.search-box input:focus{border-color:var(--green)}
+
+.artists-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:22px;
+ margin-bottom:50px;
 }
 
-.hero h1 {
-  font-size:37px;
-  margin:12px 0;
-  line-height:1.6;
+.artist-card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:13px;
+ overflow:hidden;
+ cursor:pointer;
+ transition:.25s;
 }
 
-.hero p {
-  color:#e1e9e2;
-  font-size:15px;
+.artist-card:hover{
+ transform:translateY(-5px);
+ box-shadow:0 10px 25px rgba(0,0,0,.08);
 }
 
-.hero-button {
-  display:inline-block;
-  margin-top:23px;
-  background:var(--orange);
-  color:white;
-  padding:10px 24px;
-  border-radius:8px;
+.artist-card img{
+ width:100%;
+ height:250px;
+ object-fit:cover;
+ display:block;
+ background:#e9e3d8;
 }
 
-.container {
-  max-width:1150px;
-  margin:auto;
-  padding:0 20px;
+.artist-info{padding:16px}
+
+.artist-info h3{
+ color:var(--green);
+ font-size:19px;
 }
 
-.section-title {
-  margin:35px 0 20px;
+.artist-info p{
+ color:var(--muted);
+ font-size:13px;
 }
 
-.section-title h2 {
-  font-size:25px;
-  color:var(--dark);
+.more-link{
+ color:var(--orange);
+ font-weight:700;
+ font-size:13px;
 }
 
-.section-title p {
-  font-size:13px;
-  color:var(--muted);
+#artistPage{
+ display:none;
+ padding-bottom:40px;
 }
 
-.search-box {
-  margin:20px 0 25px;
+.back-button{
+ margin:25px 0;
+ padding:10px 22px;
+ background:var(--green);
+ color:white;
+ border:0;
+ border-radius:8px;
+ font-size:14px;
 }
 
-.search-box input {
+.artist-detail{
+ background:white;
+ padding:25px;
+ border:1px solid var(--border);
+ border-radius:15px;
+}
+
+.artist-detail img{
+ width:100%;
+ max-height:430px;
+ object-fit:cover;
+ border-radius:12px;
+}
+
+.artist-detail h1{
+ color:var(--green);
+ font-size:30px;
+ margin-top:20px;
+}
+
+.artist-subtitle{
+ color:var(--orange);
+ margin-bottom:20px;
+}
+
+.biography{
+ font-size:15px;
+ line-height:2.7;
+}
+
+.biography h2{
+ color:var(--green);
+ font-size:21px;
+ margin:20px 0 8px;
+}
+
+.biography p{margin:12px 0}
+
+.music-box{
+ background:var(--cream);
+ padding:22px;
+ border-radius:12px;
+ margin-top:30px;
+}
+
+.music-box h2{
+ color:var(--green);
+ font-size:21px;
+}
+
+.music-box audio{
+ width:100%;
+ margin-top:12px;
+}
+  .music-note{
+ color:var(--muted);
+ font-size:12px;
+ margin-top:8px;
+}
+
+.empty-message{
+ padding:25px;
+ text-align:center;
+ color:var(--muted);
+ background:white;
+ border-radius:10px;
+}
+
+footer{
+ background:var(--dark);
+ color:white;
+ text-align:center;
+ padding:40px 20px;
+ margin-top:30px;
+}
+
+footer h2{
+ color:#efb77d;
+ font-size:28px;
+}
+
+footer p{
+ color:#e1e9e2;
+ font-size:14px;
+}
+
+.footer-telegram{
+ display:inline-block;
+ background:var(--orange);
+ color:white;
+ padding:9px 24px;
+ border-radius:8px;
+ margin:15px 0;
+}
+
+.copyright{
+ border-top:1px solid rgba(255,255,255,.2);
+ margin-top:22px;
+ padding-top:18px;
+ font-size:12px;
+}
+
+@media(max-width:750px){
+ .navbar{flex-wrap:wrap}
+ .nav-links{
+  order:3;
   width:100%;
-  padding:14px 18px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  background:white;
-  font-family:inherit;
-  font-size:14px;
-  outline:none;
+  justify-content:center;
+  gap:17px;
+ }
+ .hero{
+  margin:20px 12px;
+  padding:38px 22px;
+ }
+ .hero h1{font-size:27px}
+ .artists-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+ }
+ .artist-card img{height:180px}
+ .artist-detail{padding:15px}
+ .artist-detail h1{font-size:24px}
 }
 
-.search-box input:focus {
-  border-color:var(--green);
-}
-
-.artists-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-  margin-bottom:50px;
-}
-
-.artist-card {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:13px;
-  overflow:hidden;
-  cursor:pointer;
-  transition:.25s;
-}
-
-.artist-card:hover {
-  transform:translateY(-5px);
-  box-shadow:0 10px 25px rgba(0,0,0,.08);
-}
-
-.artist-card img {
-  width:100%;
-  height:250px;
-  object-fit:cover;
-  display:block;
-  background:#e9e3d8;
-}
-
-.artist-info {
-  padding:16px;
-}
-
-.artist-info h3 {
-  color:var(--green);
-  font-size:19px;
-}
-
-.artist-info p {
-  color:var(--muted);
-  font-size:13px;
-  margin:4px 0;
-}
-
-.more-link {
-  color:var(--orange);
-  font-weight:700;
-  font-size:13px;
-}
-
-#artistPage {
-  display:none;
-  padding-bottom:40px;
-}
-
-.back-button {
-  margin:25px 0;
-  padding:10px 22px;
-  background:var(--green);
-  color:white;
-  border:0;
-  border-radius:8px;
-  font-size:14px;
-}
-
-.artist-detail {
-  background:white;
-  padding:25px;
-  border:1px solid var(--border);
-  border-radius:15px;
-}
-
-.artist-detail img {
-  width:100%;
-  max-height:430px;
-  object-fit:cover;
-  border-radius:12px;
-}
-
-.artist-detail h1 {
-  color:var(--green);
-  font-size:30px;
-  margin-top:20px;
-}
-
-.artist-subtitle {
-  color:var(--orange);
-  margin-bottom:20px;
-}
- .biography {
-  font-size:15px;
-  line-height:2.7;
-}
-
-.biography h2 {
-  color:var(--green);
-  font-size:22px;
-  margin:15px 0;
-}
-
-.biography p {
-  margin:12px 0;
-}
-
-.music-box {
-  background:var(--cream);
-  padding:22px;
-  border-radius:12px;
-  margin-top:30px;
-}
-
-.music-box h2 {
-  color:var(--green);
-  font-size:21px;
-}
-
-.music-box audio {
-  width:100%;
-  margin-top:12px;
-}
-
-.music-note {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:8px;
-}
-
-footer {
-  background:var(--dark);
-  color:white;
-  text-align:center;
-  padding:40px 20px;
-  margin-top:30px;
-}
-
-footer h2 {
-  color:#efb77d;
-  font-size:28px;
-}
-
-footer p {
-  color:#e1e9e2;
-  font-size:14px;
-}
-
-.footer-telegram {
-  display:inline-block;
-  background:var(--orange);
-  color:white;
-  padding:9px 24px;
-  border-radius:8px;
-  margin:15px 0;
-}
-
-.copyright {
-  border-top:1px solid rgba(255,255,255,.2);
-  margin-top:22px;
-  padding-top:18px;
-  font-size:12px;
-}
-
-@media(max-width:750px) {
-  .navbar {
-    flex-wrap:wrap;
-  }
-
-  .nav-links {
-    order:3;
-    width:100%;
-    justify-content:center;
-    gap:17px;
-  }
-
-  .hero {
-    margin:20px 12px;
-    padding:38px 22px;
-  }
-
-  .hero h1 {
-    font-size:27px;
-  }
-
-  .artists-grid {
-    grid-template-columns:repeat(2,1fr);
-    gap:12px;
-  }
-
-  .artist-card img {
-    height:180px;
-  }
-
-  .artist-detail {
-    padding:15px;
-  }
-
-  .artist-detail h1 {
-    font-size:24px;
-  }
-}
-
-@media(max-width:420px) {
-  .artists-grid {
-    grid-template-columns:1fr;
-  }
-
-  .artist-card img {
-    height:230px;
-  }
+@media(max-width:420px){
+ .artists-grid{grid-template-columns:1fr}
+ .artist-card img{height:230px}
 }
 </style>
 </head>
@@ -407,69 +360,70 @@ footer p {
 <body>
 
 <header>
-  <nav class="navbar">
+<nav class="navbar">
 
-    <a class="logo" href="#" onclick="showHome();return false">
-      غم‌<span>خونه</span>
-    </a>
+<a class="logo" href="#" onclick="showHome();return false">
+غم‌<span>خونه</span>
+</a>
 
-    <div class="nav-links">
-      <button onclick="showHome()">خانه</button>
-      <button onclick="showArtists()">خوانندگان</button>
-      <button onclick="goContact()">ارتباط با من</button>
-    </div>
+<div class="nav-links">
+<button onclick="showHome()">خانه</button>
+<button onclick="showArtists()">خوانندگان</button>
+<button onclick="goContact()">ارتباط با من</button>
+</div>
 
-    <a class="telegram-link"
-       href="https://t.me/Aliiiirezaagh"
-       target="_blank">
-       تلگرام من
-    </a>
+<a class="telegram-link"
+href="https://t.me/Aliiiirezaagh"
+target="_blank">
+تلگرام من
+</a>
 
-  </nav>
+</nav>
 </header>
 
 <main>
 
 <div id="homePage">
 
-  <section class="hero">
-    <div class="hero-content">
-      <small>دنیای موسیقی ماندگار ایران</small>
+<section class="hero">
+<div class="hero-content">
 
-      <h1>غم‌خونه؛ خانه صدای خاطره‌ها</h1>
+<small>دنیای موسیقی ماندگار ایران</small>
 
-      <p>
-        جایی برای مرور زندگی، خاطرات و آثار
-        هنرمندانی که صدایشان هرگز فراموش نمی‌شود.
-      </p>
+<h1>غم‌خونه؛ خانه صدای خاطره‌ها</h1>
 
-      <a href="#artists" class="hero-button"
-         onclick="showArtists()">
-         مشاهده خوانندگان
-      </a>
-    </div>
-  </section>
+<p>
+روایت زندگی، خاطرات و آثار هنرمندانی که
+صدایشان هرگز از یادها نمی‌رود.
+</p>
 
-  <div class="container">
+<button class="hero-button" onclick="showArtists()">
+مشاهده خوانندگان
+</button>
 
-    <section id="artists">
+</div>
+</section>
 
-      <div class="section-title">
-        <h2>هنرمندان ماندگار</h2>
-        <p>با زندگی و آثار بزرگان موسیقی ایران آشنا شوید.</p>
-      </div>
+<div class="container">
 
-      <div class="search-box">
-        <input id="searchInput"
-               type="text"
-               placeholder="نام خواننده را جستجو کنید..."
-               oninput="searchArtists()">
-      </div>
+<section id="artists">
 
-      <div class="artists-grid" id="artistsGrid"></div>
+<div class="section-title">
+<h2>هنرمندان ماندگار</h2>
+<p>با زندگی و آثار بزرگان موسیقی ایران آشنا شوید.</p>
+</div>
 
-    </section>
-  </div>
+<div class="search-box">
+<input id="searchInput"
+type="text"
+placeholder="نام خواننده را جستجو کنید..."
+oninput="searchArtists()">
+</div>
+
+<div class="artists-grid" id="artistsGrid"></div>
+
+</section>
+</div>
 </div>
 
 <section id="artistPage"></section>
@@ -477,24 +431,26 @@ footer p {
 </main>
 
 <footer id="footer">
-  <h2>غم‌خونه</h2>
 
-  <p>خانه صدای خاطره‌ها و موسیقی ماندگار ایران</p>
+<h2>غم‌خونه</h2>
 
-  <h3 style="margin-top:20px">
-    ارتباط با صاحب سایت
-  </h3>
+<p>خانه صدای خاطره‌ها و موسیقی ماندگار ایران</p>
 
-  <a class="footer-telegram"
-     href="https://t.me/Aliiiirezaagh"
-     target="_blank">
-     @Aliiiirezaagh
-  </a>
+<h3 style="margin-top:20px">
+ارتباط با صاحب سایت
+</h3>
 
-  <div class="copyright">
-    <p>طراحی و مدیریت سایت: علیرضا</p>
-    <p>© تمامی حقوق این وب‌سایت محفوظ است.</p>
-  </div>
+<a class="footer-telegram"
+href="https://t.me/Aliiiirezaagh"
+target="_blank">
+@Aliiiirezaagh
+</a>
+
+<div class="copyright">
+<p>طراحی و مدیریت سایت: علیرضا</p>
+<p>© تمامی حقوق این وب‌سایت محفوظ است.</p>
+</div>
+
 </footer>
 
 <script>
@@ -502,250 +458,281 @@ footer p {
 const artists = [
 
 {
- id:"dariush",
- name:"داریوش اقبالی",
- subtitle:"صدای اعتراض و عشق",
- image:"https://commons.wikimedia.org/wiki/Special:FilePath/Dariush_Eghbali.jpg",
- song:"فریاد زیر آب",
- file:"Faryad-zire-ab.mp3",
- bio:`
- <h2>زندگی و آغاز فعالیت هنری</h2>
- <p>داریوش اقبالی در ۱۵ بهمن ۱۳۲۹ در میانه متولد شد. او یکی از شناخته‌شده‌ترین خوانندگان موسیقی پاپ ایران است که صدای خاص و اجرای احساسی‌اش جایگاه ویژه‌ای در موسیقی فارسی دارد.</p>
- <p>داریوش از دوران نوجوانی به موسیقی علاقه داشت و فعالیت حرفه‌ای خود را در جوانی آغاز کرد. او با اجرای ترانه‌های متفاوت و تأثیرگذار به‌سرعت مورد توجه مردم قرار گرفت.</p>
- <h2>سبک موسیقی و آثار</h2>
- <p>ترانه‌های داریوش موضوعاتی مانند عشق، آزادی، تنهایی، امید و مسائل اجتماعی را در بر می‌گیرند. صدای قدرتمند و انتخاب ترانه‌های عمیق از ویژگی‌های مهم آثار اوست.</p>
- <p>از آثار مشهور او می‌توان به فریاد زیر آب، بوی گندم، یاور همیشه مؤمن، چشم من، دستای تو و به من نگو دوست دارم اشاره کرد.</p>
- <h2>فعالیت‌های اجتماعی و میراث هنری</h2>
- <p>داریوش پس از انقلاب فعالیت موسیقی خود را در خارج از ایران ادامه داد. او همچنین در زمینه آگاهی‌بخشی درباره اعتیاد فعالیت‌های اجتماعی داشته است.</p>
- <p>صدای داریوش برای چندین نسل از علاقه‌مندان موسیقی فارسی یادآور خاطرات و احساسات عمیق است.</p>
- 
+id:"dariush",
+name:"داریوش اقبالی",
+subtitle:"صدای اعتراض و عشق",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/Dariush_Eghbali.jpg",
+song:"فریاد زیر آب",
+file:"Faryad-zire-ab.mp3",
+bio:
+<h2>زندگی و آغاز فعالیت هنری</h2>
+
+<p>داریوش اقبالی در ۱۵ بهمن ۱۳۲۹ در میانه متولد شد. او یکی از شناخته‌شده‌ترین خوانندگان موسیقی پاپ ایران است که صدای خاص و اجرای احساسی‌اش جایگاه ویژه‌ای در موسیقی فارسی دارد.</p>
+
+<p>داریوش از دوران نوجوانی به موسیقی علاقه داشت و فعالیت حرفه‌ای خود را در جوانی آغاز کرد. او با اجرای ترانه‌های متفاوت و تأثیرگذار به‌سرعت مورد توجه مردم قرار گرفت.</p>
+
+<h2>سبک موسیقی و آثار</h2>
+
+<p>ترانه‌های داریوش موضوعاتی مانند عشق، آزادی، تنهایی، امید و مسائل اجتماعی را در بر می‌گیرند. صدای قدرتمند و انتخاب ترانه‌های عمیق از ویژگی‌های مهم آثار اوست.</p>
+
+<p>از آثار مشهور او می‌توان به فریاد زیر آب، بوی گندم، یاور همیشه مؤمن، چشم من و دستای تو اشاره کرد.</p>
+
+<h2>فعالیت‌های اجتماعی و میراث هنری</h2>
+
+<p>داریوش پس از انقلاب فعالیت موسیقی خود را در خارج از ایران ادامه داد. او همچنین در زمینه آگاهی‌بخشی درباره اعتیاد فعالیت‌های اجتماعی داشته است.</p>
+
+<p>صدای داریوش برای چندین نسل از علاقه‌مندان موسیقی فارسی یادآور خاطرات و احساسات عمیق است.</p>
+
+},
+  {
+id:"sattar",
+name:"ستار",
+subtitle:"صدای عاشقانه‌های ماندگار",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/Sattar_singer.jpg",
+song:"شازده خانم",
+file:"shazdeh-khanom.mp3",
+bio:
+<h2>زندگی و آغاز فعالیت هنری</h2>
+
+<p>عبدالحسن ستارپور که با نام هنری ستار شناخته می‌شود، در ۲۸ آبان ۱۳۲۸ در تهران متولد شد. او از خوانندگان شناخته‌شده موسیقی پاپ ایران است.</p>
+
+<p>ستار از دوران نوجوانی به موسیقی علاقه داشت و به‌تدریج وارد دنیای خوانندگی شد. صدای گرم و اجرای دلنشین او باعث محبوبیتش در میان علاقه‌مندان موسیقی شد.</p>
+
+<h2>آثار و سبک موسیقی</h2>
+
+<p>او در سبک‌های مختلف موسیقی پاپ فعالیت کرده و تعداد زیادی ترانه عاشقانه و خاطره‌انگیز اجرا کرده است.</p>
+
+<p>از آثار شناخته‌شده ستار می‌توان به شازده خانم، گل سنگم و ترانه‌های متعدد دیگر اشاره کرد.</p>
+
+<h2>ادامه فعالیت هنری</h2>
+
+<p>پس از انقلاب ۱۳۵۷ فعالیت هنری خود را در خارج از کشور ادامه داد و در کشورهای مختلف به اجرای برنامه پرداخت.</p>
+
+<p>ستار با آثار متعدد خود یکی از نام‌های شناخته‌شده موسیقی ایرانی باقی مانده است.</p>
+
 },
 
 {
- id:"sattar",
- name:"ستار",
- subtitle:"صدای عاشقانه‌های ماندگار",
- image:"https://commons.wikimedia.org/wiki/Special:FilePath/Sattar_singer.jpg",
- song:"شازده خانم",
- file:"shazdeh-khanom.mp3",
- bio:
- <h2>زندگی و آغاز فعالیت هنری</h2>
- <p>عبدالحسن ستارپور که با نام هنری ستار شناخته می‌شود، در ۲۸ آبان ۱۳۲۸ در تهران متولد شد. او از خوانندگان شناخته‌شده موسیقی پاپ ایران است.</p>
- <p>ستار از دوران نوجوانی به موسیقی علاقه داشت و به‌تدریج وارد دنیای خوانندگی شد. صدای گرم و اجرای دلنشین او باعث محبوبیتش در میان علاقه‌مندان موسیقی شد.</p>
- <h2>آثار و سبک موسیقی</h2>
- <p>او در سبک‌های مختلف موسیقی پاپ فعالیت کرده و تعداد زیادی ترانه عاشقانه و خاطره‌انگیز اجرا کرده است.</p>
- <p>از آثار شناخته‌شده ستار می‌توان به شازده خانم، گل سنگم، خانه به دوش و ترانه‌های متعدد دیگر اشاره کرد.</p>
- <h2>فعالیت هنری در خارج از ایران</h2>
- <p>پس از انقلاب ۱۳۵۷ فعالیت هنری خود را در خارج از کشور ادامه داد و در کشورهای مختلف به اجرای برنامه پرداخت.</p>
- <p>ستار با آثار متعدد خود یکی از نام‌های شناخته‌شده موسیقی ایرانی باقی مانده است.</p>
- 
+id:"fereydoun",
+name:"فریدون فروغی",
+subtitle:"صدای متفاوت موسیقی ایران",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/Fereydoun_Foroughi.jpg",
+song:"نیاز",
+file:"Fereydoun Foroughi - Niaz (128).mp3",
+bio:
+<h2>زندگی و کودکی</h2>
+
+<p>فریدون فروغی در ۹ بهمن ۱۳۲۹ در تهران متولد شد. او خواننده، آهنگساز و نوازنده‌ای بود که با صدای خاص و سبک متفاوت خود در تاریخ موسیقی ایران ماندگار شد.</p>
+
+<p>او از کودکی به موسیقی علاقه داشت و با سبک‌هایی مانند بلوز و راک آشنا شد. این علاقه بعدها در شیوه خوانندگی و آهنگسازی او تأثیر زیادی گذاشت.</p>
+
+<h2>فعالیت هنری و آثار مشهور</h2>
+
+<p>فریدون در دهه ۱۳۵۰ با اجرای ترانه‌هایی متفاوت به شهرت رسید. صدای خش‌دار و عمیق او به یکی از ویژگی‌های مهم آثارش تبدیل شد.</p>
+
+<p>از آثار مشهور او می‌توان به جمعه، قوزک پا، آدمک، نیاز و زندون دل اشاره کرد.</p>
+
+<h2>سال‌های پایانی زندگی</h2>
+
+<p>او پس از انقلاب با محدودیت‌هایی در فعالیت هنری روبه‌رو شد، اما همچنان به موسیقی علاقه‌مند ماند.</p>
+
+<p>فریدون فروغی در ۱۳ مهر ۱۳۸۰ درگذشت. آثار او همچنان میان علاقه‌مندان موسیقی جایگاه ویژه‌ای دارند.</p>
+
 },
 
 {
- id:"fereydoun",
- name:"فریدون فروغی",
- subtitle:"صدای متفاوت موسیقی ایران",
- image:"https://commons.wikimedia.org/wiki/Special:FilePath/Fereydoun_Foroughi.jpg",
- song:"نیاز",
- file:"Fereydoun Foroughi - Niaz (128).mp3",
- bio:
- <h2>زندگی و کودکی</h2>
- <p>فریدون فروغی در ۹ بهمن ۱۳۲۹ در تهران متولد شد. او خواننده، آهنگساز و نوازنده‌ای بود که با صدای خاص و سبک متفاوت خود در تاریخ موسیقی ایران ماندگار شد.</p>
- <p>او از کودکی به موسیقی علاقه داشت و با سبک‌هایی مانند بلوز و راک آشنا شد. این علاقه بعدها در شیوه خوانندگی و آهنگسازی او تأثیر زیادی گذاشت.</p>
- <h2>فعالیت هنری و آثار مشهور</h2>
- <p>فریدون در دهه ۱۳۵۰ با اجرای ترانه‌هایی متفاوت به شهرت رسید. صدای خش‌دار و عمیق او به یکی از ویژگی‌های مهم آثارش تبدیل شد.</p>
- <p>از آثار مشهور او می‌توان به جمعه، قوزک پا، آدمک، نیاز و زندون دل اشاره کرد.</p>
- <h2>سال‌های پایانی زندگی</h2>
- <p>او پس از انقلاب با محدودیت‌هایی در فعالیت هنری روبه‌رو شد، اما همچنان به موسیقی علاقه‌مند ماند.</p>
- <p>فریدون فروغی در ۱۳ مهر ۱۳۸۰ درگذشت. آثار او همچنان میان علاقه‌مندان موسیقی جایگاه ویژه‌ای دارند.</p>
- 
+id:"ebi",
+name:"ابی",
+subtitle:"صدای پرقدرت و خاطره‌انگیز",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/Ebi_singer.jpg",
+song:"قرمزی لبای تو",
+file:"ghermezi-labaye-to.mp3",
+bio:
+<h2>زندگی و آغاز فعالیت</h2>
+
+<p>ابراهیم حامدی معروف به ابی در ۲۹ خرداد ۱۳۲۸ در تهران متولد شد. او از مشهورترین خوانندگان موسیقی پاپ فارسی است.</p>
+
+<p>ابی از دوران جوانی به موسیقی علاقه داشت و فعالیت هنری خود را با اجرا و همکاری با گروه‌های موسیقی آغاز کرد.</p>
+
+<h2>ویژگی‌های هنری</h2>
+
+<p>صدای پرقدرت، وسعت صوتی و شیوه اجرای خاص او باعث شد به یکی از چهره‌های محبوب موسیقی ایران تبدیل شود.</p>
+
+<p>از ترانه‌های مشهور ابی می‌توان به خلیج فارس، شب‌زده، پوست شیر و قرمزی لبای تو اشاره کرد.</p>
+
+<h2>ادامه فعالیت هنری</h2>
+
+<p>پس از انقلاب، ابی فعالیت حرفه‌ای خود را در خارج از کشور ادامه داد و آلبوم‌ها و ترانه‌های متعددی منتشر کرد.</p>
+
+<p>او در طول سال‌های فعالیت خود در کشورهای مختلف کنسرت برگزار کرده و همچنان از چهره‌های مطرح موسیقی فارسی است.</p>
+
 },
 
 {
- id:"ebi",
- name:"ابی",
- subtitle:"صدای پرقدرت و خاطره‌انگیز",
- image:"https://commons.wikimedia.org/wiki/Special:FilePath/Ebi_singer.jpg",
- song:"قرمزی لبای تو",
- file:"ghermezi-labaye-to.mp3",
- bio:
- <h2>زندگی و آغاز فعالیت</h2>
- <p>ابراهیم حامدی معروف به ابی در ۲۹ خرداد ۱۳۲۸ در تهران متولد شد. او از مشهورترین خوانندگان موسیقی پاپ فارسی است.</p>
- <p>ابی از دوران جوانی به موسیقی علاقه داشت و فعالیت هنری خود را با اجرا و همکاری با گروه‌های موسیقی آغاز کرد.</p>
- <h2>ویژگی‌های هنری</h2>
- <p>صدای پرقدرت، وسعت صوتی و شیوه اجرای خاص او باعث شد به یکی از چهره‌های محبوب موسیقی ایران تبدیل شود.</p>
- <p>از ترانه‌های مشهور ابی می‌توان به خلیج فارس، شب‌زده، پوست شیر، نازی ناز کن و قرمزی لبای تو اشاره کرد.</p>
- <h2>ادامه فعالیت هنری</h2>
- <p>پس از انقلاب، ابی فعالیت حرفه‌ای خود را در خارج از کشور ادامه داد و آلبوم‌ها و ترانه‌های متعددی منتشر کرد.</p>
- <p>او در طول سال‌های فعالیت خود در کشورهای مختلف کنسرت برگزار کرده و همچنان از چهره‌های مطرح موسیقی فارسی است.</p>
- `
-},
- {
- id:"farhad",
- name:"فرهاد مهراد",
- subtitle:"صدایی ماندگار و متفاوت",
- image:"https://commons.wikimedia.org/wiki/Special:FilePath/Farhad_Mehrad.jpg",
- song:"مرد تنها",
- file:"marde-tanha.mp3",
- bio:
- <h2>زندگی و کودکی</h2>
- <p>فرهاد مهراد در ۲۹ دی ۱۳۲۲ در تهران متولد شد. او خواننده، نوازنده و آهنگسازی بود که با صدای متفاوت خود به یکی از هنرمندان تأثیرگذار موسیقی ایران تبدیل شد.</p>
- <p>فرهاد از نوجوانی به موسیقی علاقه داشت و با موسیقی غربی، به‌ویژه سبک راک و بلوز آشنا شد.</p>
- <h2>شهرت و آثار ماندگار</h2>
- <p>او با اجرای ترانه مرد تنها در فیلم رضا موتوری به شهرت گسترده‌ای رسید.</p>
- <p>از آثار ماندگار او می‌توان به جمعه، مرد تنها، بوی عیدی و کودکانه اشاره کرد.</p>
- <p>فرهاد به دلیل انتخاب ترانه‌های عمیق و اجتماعی و شیوه اجرای متفاوت، هنرمندی خاص در موسیقی ایران به شمار می‌رفت.</p>
- <h2>میراث هنری</h2>
- <p>او در ۹ شهریور ۱۳۸۱ درگذشت و آثارش همچنان برای علاقه‌مندان موسیقی ارزشمند است.</p>
- 
+id:"farhad",
+name:"فرهاد مهراد",
+subtitle:"صدایی ماندگار و متفاوت",
+image:"https://commons.wikimedia.org/wiki/Special:FilePath/Farhad_Mehrad.jpg",
+song:"جمعه",
+file:"jome.mp3",
+bio:
+<h2>زندگی و کودکی</h2>
+
+<p>فرهاد مهراد در ۲۹ دی ۱۳۲۲ در تهران متولد شد. او خواننده، نوازنده و آهنگسازی بود که با صدای متفاوت خود به یکی از هنرمندان تأثیرگذار موسیقی ایران تبدیل شد.</p>
+
+<p>فرهاد از نوجوانی به موسیقی علاقه داشت و با موسیقی غربی، به‌ویژه سبک راک و بلوز آشنا شد.</p>
+
+<h2>شهرت و آثار ماندگار</h2>
+
+<p>او با اجرای ترانه مرد تنها در فیلم رضا موتوری به شهرت گسترده‌ای رسید.</p>
+
+<p>از آثار ماندگار او می‌توان به جمعه، مرد تنها، بوی عیدی و کودکانه اشاره کرد.</p>
+
+<p>فرهاد به دلیل انتخاب ترانه‌های عمیق و اجتماعی و شیوه اجرای متفاوت، هنرمندی خاص در موسیقی ایران به شمار می‌رفت.</p>
+
+<h2>میراث هنری</h2>
+
+<p>او در ۹ شهریور ۱۳۸۱ درگذشت و آثارش همچنان برای علاقه‌مندان موسیقی ارزشمند است.</p>
+
 }
 
 ];
 
-function renderArtists(list = artists) {
+function renderArtists(list=artists){
 
- const grid = document.getElementById("artistsGrid");
+const grid=document.getElementById("artistsGrid");
 
- if (!grid) return;
+if(!grid)return;
+  if(list.length===0){
+grid.innerHTML='<div class="empty-message">خواننده‌ای پیدا نشد.</div>';
+return;
+}
 
- if (list.length === 0) {
-  grid.innerHTML = "<p>خواننده‌ای پیدا نشد.</p>";
-  return;
- }
+grid.innerHTML=list.map(artist=>
+<article class="artist-card"
+onclick="showArtist('${artist.id}')">
 
- grid.innerHTML = list.map(artist => 
-  <article class="artist-card"
-   onclick="showArtist('${artist.id}')">
+<img src="${artist.image}"
+alt="${artist.name}"
+loading="lazy"
+onerror="this.onerror=null;this.src='https://placehold.co/600x400/f2eadb/245c46?text=Music'">
 
-   <img
-    src="${artist.image}"
-    alt="${artist.name}"
-    loading="lazy"
-    onerror="this.onerror=null;this.src='https://placehold.co/600x400/f2eadb/245c46?text=Music'">
+<div class="artist-info">
+<h3>${artist.name}</h3>
+<p>${artist.subtitle}</p>
+<span class="more-link">مطالعه زندگی‌نامه ←</span>
+</div>
 
-   <div class="artist-info">
-    <h3>${artist.name}</h3>
-    <p>${artist.subtitle}</p>
-    <span class="more-link">مطالعه زندگی‌نامه ←</span>
-   </div>
-
-  </article>
- ).join("");
+</article>
+).join("");
 
 }
 
-function showHome() {
+function showHome(){
 
- document.getElementById("homePage").style.display = "block";
+document.getElementById("homePage").style.display="block";
 
- document.getElementById("artistPage").style.display = "none";
+document.getElementById("artistPage").style.display="none";
 
- const input = document.getElementById("searchInput");
+const input=document.getElementById("searchInput");
 
- if (input) input.value = "";
+if(input)input.value="";
 
- renderArtists();
+renderArtists();
 
- window.scrollTo(0,0);
-}
-
-function showArtists() {
-
- document.getElementById("homePage").style.display = "block";
-
- document.getElementById("artistPage").style.display = "none";
-
- renderArtists();
-
- document.getElementById("artists").scrollIntoView({
-  behavior:"smooth"
- });
+window.scrollTo(0,0);
 
 }
 
-function searchArtists() {
+function showArtists(){
 
- const input = document.getElementById("searchInput");
+showHome();
 
- if (!input) return;
-
- const value = input.value.trim();
-
- const filtered = artists.filter(artist =>
-  artist.name.includes(value)
- );
-
- renderArtists(filtered);
+document.getElementById("artists").scrollIntoView({
+behavior:"smooth"
+});
 
 }
 
-function showArtist(id) {
+function searchArtists(){
 
- const artist = artists.find(item => item.id === id);
+const input=document.getElementById("searchInput");
 
- if (!artist) return;
+if(!input)return;
 
- const page = document.getElementById("artistPage");
+const value=input.value.trim();
 
- document.getElementById("homePage").style.display = "none";
+const filtered=artists.filter(artist=>
+artist.name.includes(value)
+);
 
- page.style.display = "block";
-
- page.innerHTML = 
-
-  <div class="container">
-
-   <button class="back-button" onclick="showHome()">
-    ← بازگشت به صفحه اصلی
-   </button>
-
-   <article class="artist-detail">
-
-    <img
-     src="${artist.image}"
-     alt="${artist.name}"
-     onerror="this.onerror=null;this.src='https://placehold.co/800x450/f2eadb/245c46?text=Music'">
-
-    <h1>${artist.name}</h1>
-
-    <p class="artist-subtitle">${artist.subtitle}</p>
-
-    <div class="biography">
-     ${artist.bio}
-    </div>
-
-    <div class="music-box">
-
-     <h2>آهنگ منتخب</h2>
-
-     <p>${artist.song}</p>
-
-     <audio controls preload="metadata">
-      <source src="${encodeURI(artist.file)}" type="audio/mpeg">
-      مرورگر شما از پخش موسیقی پشتیبانی نمی‌کند.
-     </audio>
-
-     <p class="music-note">
-      اگر آهنگ پخش نشد، نام فایل MP3 را با نام ثبت‌شده در کد بررسی کنید.
-     </p>
-
-    </div>
-
-   </article>
-
-  </div>
-
- ;
-
- window.scrollTo(0,0);
+renderArtists(filtered);
 
 }
 
-function goContact() {
+function showArtist(id){
 
- document.getElementById("footer").scrollIntoView({
-  behavior:"smooth"
- });
+const artist=artists.find(item=>item.id===id);
+
+if(!artist)return;
+
+const page=document.getElementById("artistPage");
+
+document.getElementById("homePage").style.display="none";
+
+page.style.display="block";
+
+page.innerHTML=
+<div class="container">
+
+<button class="back-button" onclick="showHome()">
+← بازگشت به صفحه اصلی
+</button>
+
+<article class="artist-detail">
+
+<img src="${artist.image}"
+alt="${artist.name}"
+onerror="this.onerror=null;this.src='https://placehold.co/800x450/f2eadb/245c46?text=Music'">
+
+<h1>${artist.name}</h1>
+
+<p class="artist-subtitle">${artist.subtitle}</p>
+
+<div class="biography">
+${artist.bio}
+</div>
+
+<div class="music-box">
+
+<h2>آهنگ منتخب</h2>
+
+<p>${artist.song}</p>
+
+<audio controls preload="metadata">
+<source src="${encodeURI(artist.file)}" type="audio/mpeg">
+مرورگر شما از پخش موسیقی پشتیبانی نمی‌کند.
+</audio>
+
+<p class="music-note">
+اگر آهنگ پخش نشد، نام فایل و پسوند آن را در GitHub بررسی کن.
+</p>
+
+</div>
+
+</article>
+</div>
+;
+
+window.scrollTo(0,0);
+
+}
+
+function goContact(){
+
+document.getElementById("footer").scrollIntoView({
+behavior:"smooth"
+});
 
 }
 
