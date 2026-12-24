@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>غم‌خونه | دنیای موسیقی ماندگار</title>
+<title>غم‌خونه | موسیقی ماندگار ایران</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -13,7 +13,7 @@
  --dark:#173d30;
  --orange:#df8747;
  --cream:#faf6ed;
- --white:#fff;
+ --white:#ffffff;
  --text:#28352f;
  --muted:#777f77;
  --border:#e9e3d8;
@@ -130,6 +130,7 @@ header{
  padding:10px 24px;
  border:0;
  border-radius:8px;
+ font-size:14px;
 }
 
 .container{
@@ -185,12 +186,23 @@ header{
  box-shadow:0 10px 25px rgba(0,0,0,.08);
 }
 
-.artist-card img{
+.artist-photo{
  width:100%;
  height:250px;
- object-fit:cover;
- display:block;
  background:#e9e3d8;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:var(--green);
+ font-size:22px;
+ font-weight:700;
+ overflow:hidden;
+}
+
+.artist-photo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
 }
 
 .artist-info{padding:16px}
@@ -233,11 +245,24 @@ header{
  border-radius:15px;
 }
 
-.artist-detail img{
+.detail-photo{
  width:100%;
- max-height:430px;
- object-fit:cover;
+ height:400px;
+ background:#e9e3d8;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:var(--green);
+ font-size:26px;
+ font-weight:700;
  border-radius:12px;
+ overflow:hidden;
+}
+
+.detail-photo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
 }
 
 .artist-detail h1{
@@ -245,8 +270,7 @@ header{
  font-size:30px;
  margin-top:20px;
 }
-
-.artist-subtitle{
+ .artist-subtitle{
  color:var(--orange);
  margin-bottom:20px;
 }
@@ -280,7 +304,8 @@ header{
  width:100%;
  margin-top:12px;
 }
-  .music-note{
+
+.music-note{
  color:var(--muted);
  font-size:12px;
  margin-top:8px;
@@ -345,14 +370,15 @@ footer p{
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:12px;
  }
- .artist-card img{height:180px}
+ .artist-photo{height:180px}
  .artist-detail{padding:15px}
  .artist-detail h1{font-size:24px}
+ .detail-photo{height:260px}
 }
 
 @media(max-width:420px){
  .artists-grid{grid-template-columns:1fr}
- .artist-card img{height:230px}
+ .artist-photo{height:230px}
 }
 </style>
 </head>
@@ -416,8 +442,7 @@ target="_blank">
 <div class="search-box">
 <input id="searchInput"
 type="text"
-placeholder="نام خواننده را جستجو کنید..."
-oninput="searchArtists()">
+placeholder="نام خواننده را جستجو کنید...">
 </div>
 
 <div class="artists-grid" id="artistsGrid"></div>
@@ -433,7 +458,6 @@ oninput="searchArtists()">
 <footer id="footer">
 
 <h2>غم‌خونه</h2>
-
 <p>خانه صدای خاطره‌ها و موسیقی ماندگار ایران</p>
 
 <h3 style="margin-top:20px">
@@ -458,285 +482,311 @@ target="_blank">
 const artists = [
 
 {
-id:"dariush",
-name:"داریوش اقبالی",
-subtitle:"صدای اعتراض و عشق",
-image:"https://commons.wikimedia.org/wiki/Special:FilePath/Dariush_Eghbali.jpg",
-song:"فریاد زیر آب",
-file:"Faryad-zire-ab.mp3",
-bio:
-<h2>زندگی و آغاز فعالیت هنری</h2>
-
-<p>داریوش اقبالی در ۱۵ بهمن ۱۳۲۹ در میانه متولد شد. او یکی از شناخته‌شده‌ترین خوانندگان موسیقی پاپ ایران است که صدای خاص و اجرای احساسی‌اش جایگاه ویژه‌ای در موسیقی فارسی دارد.</p>
-
-<p>داریوش از دوران نوجوانی به موسیقی علاقه داشت و فعالیت حرفه‌ای خود را در جوانی آغاز کرد. او با اجرای ترانه‌های متفاوت و تأثیرگذار به‌سرعت مورد توجه مردم قرار گرفت.</p>
-
-<h2>سبک موسیقی و آثار</h2>
-
-<p>ترانه‌های داریوش موضوعاتی مانند عشق، آزادی، تنهایی، امید و مسائل اجتماعی را در بر می‌گیرند. صدای قدرتمند و انتخاب ترانه‌های عمیق از ویژگی‌های مهم آثار اوست.</p>
-
-<p>از آثار مشهور او می‌توان به فریاد زیر آب، بوی گندم، یاور همیشه مؤمن، چشم من و دستای تو اشاره کرد.</p>
-
-<h2>فعالیت‌های اجتماعی و میراث هنری</h2>
-
-<p>داریوش پس از انقلاب فعالیت موسیقی خود را در خارج از ایران ادامه داد. او همچنین در زمینه آگاهی‌بخشی درباره اعتیاد فعالیت‌های اجتماعی داشته است.</p>
-
-<p>صدای داریوش برای چندین نسل از علاقه‌مندان موسیقی فارسی یادآور خاطرات و احساسات عمیق است.</p>
-
-},
-  {
-id:"sattar",
-name:"ستار",
-subtitle:"صدای عاشقانه‌های ماندگار",
-image:"https://commons.wikimedia.org/wiki/Special:FilePath/Sattar_singer.jpg",
-song:"شازده خانم",
-file:"shazdeh-khanom.mp3",
-bio:
-<h2>زندگی و آغاز فعالیت هنری</h2>
-
-<p>عبدالحسن ستارپور که با نام هنری ستار شناخته می‌شود، در ۲۸ آبان ۱۳۲۸ در تهران متولد شد. او از خوانندگان شناخته‌شده موسیقی پاپ ایران است.</p>
-
-<p>ستار از دوران نوجوانی به موسیقی علاقه داشت و به‌تدریج وارد دنیای خوانندگی شد. صدای گرم و اجرای دلنشین او باعث محبوبیتش در میان علاقه‌مندان موسیقی شد.</p>
-
-<h2>آثار و سبک موسیقی</h2>
-
-<p>او در سبک‌های مختلف موسیقی پاپ فعالیت کرده و تعداد زیادی ترانه عاشقانه و خاطره‌انگیز اجرا کرده است.</p>
-
-<p>از آثار شناخته‌شده ستار می‌توان به شازده خانم، گل سنگم و ترانه‌های متعدد دیگر اشاره کرد.</p>
-
-<h2>ادامه فعالیت هنری</h2>
-
-<p>پس از انقلاب ۱۳۵۷ فعالیت هنری خود را در خارج از کشور ادامه داد و در کشورهای مختلف به اجرای برنامه پرداخت.</p>
-
-<p>ستار با آثار متعدد خود یکی از نام‌های شناخته‌شده موسیقی ایرانی باقی مانده است.</p>
-
-},
-
-{
-id:"fereydoun",
-name:"فریدون فروغی",
-subtitle:"صدای متفاوت موسیقی ایران",
-image:"https://commons.wikimedia.org/wiki/Special:FilePath/Fereydoun_Foroughi.jpg",
-song:"نیاز",
-file:"Fereydoun Foroughi - Niaz (128).mp3",
-bio:
-<h2>زندگی و کودکی</h2>
-
-<p>فریدون فروغی در ۹ بهمن ۱۳۲۹ در تهران متولد شد. او خواننده، آهنگساز و نوازنده‌ای بود که با صدای خاص و سبک متفاوت خود در تاریخ موسیقی ایران ماندگار شد.</p>
-
-<p>او از کودکی به موسیقی علاقه داشت و با سبک‌هایی مانند بلوز و راک آشنا شد. این علاقه بعدها در شیوه خوانندگی و آهنگسازی او تأثیر زیادی گذاشت.</p>
-
-<h2>فعالیت هنری و آثار مشهور</h2>
-
-<p>فریدون در دهه ۱۳۵۰ با اجرای ترانه‌هایی متفاوت به شهرت رسید. صدای خش‌دار و عمیق او به یکی از ویژگی‌های مهم آثارش تبدیل شد.</p>
-
-<p>از آثار مشهور او می‌توان به جمعه، قوزک پا، آدمک، نیاز و زندون دل اشاره کرد.</p>
-
-<h2>سال‌های پایانی زندگی</h2>
-
-<p>او پس از انقلاب با محدودیت‌هایی در فعالیت هنری روبه‌رو شد، اما همچنان به موسیقی علاقه‌مند ماند.</p>
-
-<p>فریدون فروغی در ۱۳ مهر ۱۳۸۰ درگذشت. آثار او همچنان میان علاقه‌مندان موسیقی جایگاه ویژه‌ای دارند.</p>
-
-},
-
-{
-id:"ebi",
-name:"ابی",
-subtitle:"صدای پرقدرت و خاطره‌انگیز",
-image:"https://commons.wikimedia.org/wiki/Special:FilePath/Ebi_singer.jpg",
-song:"قرمزی لبای تو",
-file:"ghermezi-labaye-to.mp3",
-bio:
-<h2>زندگی و آغاز فعالیت</h2>
-
-<p>ابراهیم حامدی معروف به ابی در ۲۹ خرداد ۱۳۲۸ در تهران متولد شد. او از مشهورترین خوانندگان موسیقی پاپ فارسی است.</p>
-
-<p>ابی از دوران جوانی به موسیقی علاقه داشت و فعالیت هنری خود را با اجرا و همکاری با گروه‌های موسیقی آغاز کرد.</p>
-
-<h2>ویژگی‌های هنری</h2>
-
-<p>صدای پرقدرت، وسعت صوتی و شیوه اجرای خاص او باعث شد به یکی از چهره‌های محبوب موسیقی ایران تبدیل شود.</p>
-
-<p>از ترانه‌های مشهور ابی می‌توان به خلیج فارس، شب‌زده، پوست شیر و قرمزی لبای تو اشاره کرد.</p>
-
-<h2>ادامه فعالیت هنری</h2>
-
-<p>پس از انقلاب، ابی فعالیت حرفه‌ای خود را در خارج از کشور ادامه داد و آلبوم‌ها و ترانه‌های متعددی منتشر کرد.</p>
-
-<p>او در طول سال‌های فعالیت خود در کشورهای مختلف کنسرت برگزار کرده و همچنان از چهره‌های مطرح موسیقی فارسی است.</p>
-
-},
-
-{
-id:"farhad",
-name:"فرهاد مهراد",
-subtitle:"صدایی ماندگار و متفاوت",
-image:"https://commons.wikimedia.org/wiki/Special:FilePath/Farhad_Mehrad.jpg",
-song:"جمعه",
-file:"jome.mp3",
-bio:
-<h2>زندگی و کودکی</h2>
-
-<p>فرهاد مهراد در ۲۹ دی ۱۳۲۲ در تهران متولد شد. او خواننده، نوازنده و آهنگسازی بود که با صدای متفاوت خود به یکی از هنرمندان تأثیرگذار موسیقی ایران تبدیل شد.</p>
-
-<p>فرهاد از نوجوانی به موسیقی علاقه داشت و با موسیقی غربی، به‌ویژه سبک راک و بلوز آشنا شد.</p>
-
-<h2>شهرت و آثار ماندگار</h2>
-
-<p>او با اجرای ترانه مرد تنها در فیلم رضا موتوری به شهرت گسترده‌ای رسید.</p>
-
-<p>از آثار ماندگار او می‌توان به جمعه، مرد تنها، بوی عیدی و کودکانه اشاره کرد.</p>
-
-<p>فرهاد به دلیل انتخاب ترانه‌های عمیق و اجتماعی و شیوه اجرای متفاوت، هنرمندی خاص در موسیقی ایران به شمار می‌رفت.</p>
-
-<h2>میراث هنری</h2>
-
-<p>او در ۹ شهریور ۱۳۸۱ درگذشت و آثارش همچنان برای علاقه‌مندان موسیقی ارزشمند است.</p>
-
+ id:"dariush",
+ name:"داریوش اقبالی",
+ subtitle:"صدای اعتراض و عشق",
+ image:"https://commons.wikimedia.org/wiki/Special:FilePath/Dariush_Eghbali.jpg",
+ song:"فریاد زیر آب",
+ file:"Faryad-zire-ab.mp3",
+ bio:[
+  ["زندگی و آغاز فعالیت هنری","داریوش اقبالی در ۱۵ بهمن ۱۳۲۹ در میانه متولد شد. او یکی از شناخته‌شده‌ترین خوانندگان موسیقی پاپ ایران است. صدای خاص و اجرای احساسی او جایگاه ویژه‌ای در موسیقی فارسی دارد."],
+  ["ورود به دنیای موسیقی","داریوش از دوران نوجوانی به موسیقی علاقه داشت و فعالیت حرفه‌ای خود را در جوانی آغاز کرد. او با اجرای ترانه‌های متفاوت و تأثیرگذار به‌سرعت مورد توجه مردم قرار گرفت."],
+  ["سبک موسیقی و آثار","ترانه‌های داریوش موضوعاتی مانند عشق، آزادی، تنهایی، امید و مسائل اجتماعی را در بر می‌گیرند. از آثار مشهور او می‌توان به فریاد زیر آب، بوی گندم، یاور همیشه مؤمن، چشم من و دستای تو اشاره کرد."],
+  ["سبک هنری","فرهاد به دلیل انتخاب ترانه‌های عمیق و اجتماعی و شیوه اجرای متفاوت، هنرمندی خاص در موسیقی ایران به شمار می‌رفت."],
+  ["میراث هنری","او در ۹ شهریور ۱۳۸۱ درگذشت و آثارش همچنان برای علاقه‌مندان موسیقی ارزشمند است."]
+ ]
 }
 
 ];
 
-function renderArtists(list=artists){
+function createPhoto(url,name,detail){
 
-const grid=document.getElementById("artistsGrid");
+ const box=document.createElement("div");
 
-if(!grid)return;
-  if(list.length===0){
-grid.innerHTML='<div class="empty-message">خواننده‌ای پیدا نشد.</div>';
-return;
+ box.className=detail ? "detail-photo" : "artist-photo";
+
+ const fallback=document.createElement("span");
+ fallback.textContent=name;
+ box.appendChild(fallback);
+
+ const img=document.createElement("img");
+ img.src=url;
+ img.alt=name;
+ img.loading="lazy";
+
+ img.onerror=function(){
+  img.remove();
+ };
+
+ img.onload=function(){
+  fallback.style.display="none";
+ };
+
+ box.appendChild(img);
+
+ return box;
 }
 
-grid.innerHTML=list.map(artist=>
-<article class="artist-card"
-onclick="showArtist('${artist.id}')">
+function renderArtists(list){
 
-<img src="${artist.image}"
-alt="${artist.name}"
-loading="lazy"
-onerror="this.onerror=null;this.src='https://placehold.co/600x400/f2eadb/245c46?text=Music'">
+ const grid=document.getElementById("artistsGrid");
 
-<div class="artist-info">
-<h3>${artist.name}</h3>
-<p>${artist.subtitle}</p>
-<span class="more-link">مطالعه زندگی‌نامه ←</span>
-</div>
+ grid.innerHTML="";
 
-</article>
-).join("");
+ if(list.length===0){
+  const empty=document.createElement("div");
+  empty.className="empty-message";
+  empty.textContent="خواننده‌ای پیدا نشد.";
+  grid.appendChild(empty);
+  return;
+ }
+
+ list.forEach(function(artist){
+
+  const card=document.createElement("article");
+  card.className="artist-card";
+
+  card.appendChild(createPhoto(artist.image,artist.name,false));
+
+  const info=document.createElement("div");
+  info.className="artist-info";
+
+  const title=document.createElement("h3");
+  title.textContent=artist.name;
+
+  const subtitle=document.createElement("p");
+  subtitle.textContent=artist.subtitle;
+
+  const more=document.createElement("span");
+  more.className="more-link";
+  more.textContent="مطالعه زندگی‌نامه ←";
+
+  info.appendChild(title);
+  info.appendChild(subtitle);
+  info.appendChild(more);
+
+  card.appendChild(info);
+
+  card.addEventListener("click",function(){
+   showArtist(artist.id);
+  });
+
+  grid.appendChild(card);
+
+ });
 
 }
 
 function showHome(){
 
-document.getElementById("homePage").style.display="block";
+ document.getElementById("homePage").style.display="block";
+ document.getElementById("artistPage").style.display="none";
 
-document.getElementById("artistPage").style.display="none";
+ const input=document.getElementById("searchInput");
 
-const input=document.getElementById("searchInput");
+ input.value="";
 
-if(input)input.value="";
+ renderArtists(artists);
 
-renderArtists();
-
-window.scrollTo(0,0);
+ window.scrollTo(0,0);
 
 }
 
 function showArtists(){
 
-showHome();
+ document.getElementById("homePage").style.display="block";
+ document.getElementById("artistPage").style.display="none";
 
-document.getElementById("artists").scrollIntoView({
-behavior:"smooth"
-});
+ renderArtists(artists);
+
+ document.getElementById("artists").scrollIntoView({
+  behavior:"smooth"
+ });
 
 }
 
 function searchArtists(){
 
-const input=document.getElementById("searchInput");
+ const value=document.getElementById("searchInput").value.trim();
 
-if(!input)return;
+ const filtered=artists.filter(function(artist){
+  return artist.name.includes(value);
+ });
 
-const value=input.value.trim();
-
-const filtered=artists.filter(artist=>
-artist.name.includes(value)
-);
-
-renderArtists(filtered);
+ renderArtists(filtered);
 
 }
 
 function showArtist(id){
 
-const artist=artists.find(item=>item.id===id);
+ const artist=artists.find(function(item){
+  return item.id===id;
+ });
 
-if(!artist)return;
+ if(!artist)return;
 
-const page=document.getElementById("artistPage");
+ document.getElementById("homePage").style.display="none";
 
-document.getElementById("homePage").style.display="none";
+ const page=document.getElementById("artistPage");
 
-page.style.display="block";
+ page.style.display="block";
+ page.innerHTML="";
 
-page.innerHTML=
-<div class="container">
+ const container=document.createElement("div");
+ container.className="container";
 
-<button class="back-button" onclick="showHome()">
-← بازگشت به صفحه اصلی
-</button>
+ const back=document.createElement("button");
+ back.className="back-button";
+ back.textContent="← بازگشت به صفحه اصلی";
+ back.addEventListener("click",showHome);
 
-<article class="artist-detail">
+ container.appendChild(back);
 
-<img src="${artist.image}"
-alt="${artist.name}"
-onerror="this.onerror=null;this.src='https://placehold.co/800x450/f2eadb/245c46?text=Music'">
+ const detail=document.createElement("article");
+ detail.className="artist-detail";
 
-<h1>${artist.name}</h1>
+ detail.appendChild(createPhoto(artist.image,artist.name,true));
 
-<p class="artist-subtitle">${artist.subtitle}</p>
+ const title=document.createElement("h1");
+ title.textContent=artist.name;
+ detail.appendChild(title);
 
-<div class="biography">
-${artist.bio}
-</div>
+ const subtitle=document.createElement("p");
+ subtitle.className="artist-subtitle";
+ subtitle.textContent=artist.subtitle;
+ detail.appendChild(subtitle);
 
-<div class="music-box">
+ const biography=document.createElement("div");
+ biography.className="biography";
 
-<h2>آهنگ منتخب</h2>
+ artist.bio.forEach(function(section){
 
-<p>${artist.song}</p>
+  const heading=document.createElement("h2");
+  heading.textContent=section[0];
 
-<audio controls preload="metadata">
-<source src="${encodeURI(artist.file)}" type="audio/mpeg">
-مرورگر شما از پخش موسیقی پشتیبانی نمی‌کند.
-</audio>
+  const paragraph=document.createElement("p");
+  paragraph.textContent=section[1];
 
-<p class="music-note">
-اگر آهنگ پخش نشد، نام فایل و پسوند آن را در GitHub بررسی کن.
-</p>
+  biography.appendChild(heading);
+  biography.appendChild(paragraph);
 
-</div>
+ });
 
-</article>
-</div>
-;
+ detail.appendChild(biography);
 
-window.scrollTo(0,0);
+ const music=document.createElement("div");
+ music.className="music-box";
+
+ const musicTitle=document.createElement("h2");
+ musicTitle.textContent="آهنگ منتخب";
+ ["فعالیت‌های اجتماعی","داریوش پس از انقلاب فعالیت موسیقی خود را در خارج از ایران ادامه داد. او همچنین در زمینه آگاهی‌بخشی درباره اعتیاد فعالیت‌های اجتماعی داشته است."],
+  ["میراث هنری","صدای داریوش برای چندین نسل از علاقه‌مندان موسیقی فارسی یادآور خاطرات و احساسات عمیق است."]
+ ]
+},
+
+{
+ id:"sattar",
+ name:"ستار",
+ subtitle:"صدای عاشقانه‌های ماندگار",
+ image:"https://commons.wikimedia.org/wiki/Special:FilePath/Sattar_singer.jpg",
+ song:"شازده خانم",
+ file:"shazdeh-khanom.mp3",
+ bio:[
+  ["زندگی و آغاز فعالیت هنری","عبدالحسن ستارپور که با نام هنری ستار شناخته می‌شود، در ۲۸ آبان ۱۳۲۸ در تهران متولد شد. او از خوانندگان شناخته‌شده موسیقی پاپ ایران است."],
+  ["شروع خوانندگی","ستار از دوران نوجوانی به موسیقی علاقه داشت و به‌تدریج وارد دنیای خوانندگی شد. صدای گرم و اجرای دلنشین او باعث محبوبیتش در میان علاقه‌مندان موسیقی شد."],
+  ["آثار و سبک موسیقی","او در سبک‌های مختلف موسیقی پاپ فعالیت کرده و تعداد زیادی ترانه عاشقانه و خاطره‌انگیز اجرا کرده است. از آثار شناخته‌شده او می‌توان به شازده خانم و گل سنگم اشاره کرد."],
+  ["ادامه فعالیت هنری","پس از انقلاب ۱۳۵۷ فعالیت هنری خود را در خارج از کشور ادامه داد و در کشورهای مختلف به اجرای برنامه پرداخت."],
+  ["جایگاه هنری","ستار با آثار متعدد خود یکی از نام‌های شناخته‌شده موسیقی ایرانی باقی مانده است."]
+ ]
+},
+
+{
+ id:"fereydoun",
+ name:"فریدون فروغی",
+ subtitle:"صدای متفاوت موسیقی ایران",
+ image:"https://commons.wikimedia.org/wiki/Special:FilePath/Fereydoun_Foroughi.jpg",
+ song:"نیاز",
+ file:"Fereydoun Foroughi - Niaz (128).mp3",
+ bio:[
+  ["زندگی و کودکی","فریدون فروغی در ۹ بهمن ۱۳۲۹ در تهران متولد شد. او خواننده، آهنگساز و نوازنده‌ای بود که با صدای خاص و سبک متفاوت خود در تاریخ موسیقی ایران ماندگار شد."],
+  ["علاقه به موسیقی","او از کودکی به موسیقی علاقه داشت و با سبک‌هایی مانند بلوز و راک آشنا شد. این علاقه بعدها در شیوه خوانندگی و آهنگسازی او تأثیر زیادی گذاشت."],
+  ["فعالیت هنری و آثار مشهور","فریدون در دهه ۱۳۵۰ با اجرای ترانه‌هایی متفاوت به شهرت رسید. صدای خش‌دار و عمیق او به یکی از ویژگی‌های مهم آثارش تبدیل شد. از آثار مشهور او می‌توان به جمعه، قوزک پا، آدمک، نیاز و زندون دل اشاره کرد."],
+  ["سال‌های پایانی زندگی","او پس از انقلاب با محدودیت‌هایی در فعالیت هنری روبه‌رو شد، اما همچنان به موسیقی علاقه‌مند ماند."],
+  ["میراث هنری","فریدون فروغی در ۱۳ مهر ۱۳۸۰ درگذشت. آثار او همچنان میان علاقه‌مندان موسیقی جایگاه ویژه‌ای دارند."]
+ ]
+},
+
+{
+ id:"ebi",
+ name:"ابی",
+ subtitle:"صدای پرقدرت و خاطره‌انگیز",
+ image:"https://commons.wikimedia.org/wiki/Special:FilePath/Ebi_singer.jpg",
+ song:"قرمزی لبای تو",
+ file:"ghermezi-labaye-to.mp3",
+ bio:[
+  ["زندگی و آغاز فعالیت","ابراهیم حامدی معروف به ابی در ۲۹ خرداد ۱۳۲۸ در تهران متولد شد. او از مشهورترین خوانندگان موسیقی پاپ فارسی است."],
+  ["شروع فعالیت هنری","ابی از دوران جوانی به موسیقی علاقه داشت و فعالیت هنری خود را با اجرا و همکاری با گروه‌های موسیقی آغاز کرد."],
+  ["ویژگی‌های هنری","صدای پرقدرت، وسعت صوتی و شیوه اجرای خاص او باعث شد به یکی از چهره‌های محبوب موسیقی ایران تبدیل شود. از ترانه‌های مشهور او می‌توان به خلیج فارس، شب‌زده و پوست شیر اشاره کرد."],
+  ["ادامه فعالیت هنری","پس از انقلاب، ابی فعالیت حرفه‌ای خود را در خارج از کشور ادامه داد و آلبوم‌ها و ترانه‌های متعددی منتشر کرد."],
+  ["جایگاه هنری","او در طول سال‌های فعالیت خود در کشورهای مختلف کنسرت برگزار کرده و از چهره‌های مطرح موسیقی فارسی است."]
+ ]
+},
+
+{
+ id:"farhad",
+ name:"فرهاد مهراد",
+ subtitle:"صدایی ماندگار و متفاوت",
+ image:"https://commons.wikimedia.org/wiki/Special:FilePath/Farhad_Mehrad.jpg",
+ song:"جمعه",
+ file:"jome.mp3",
+ bio:[
+  ["زندگی و کودکی","فرهاد مهراد در ۲۹ دی ۱۳۲۲ در تهران متولد شد. او خواننده، نوازنده و آهنگسازی بود که با صدای متفاوت خود به یکی از هنرمندان تأثیرگذار موسیقی ایران تبدیل شد."],
+  ["آشنایی با موسیقی","فرهاد از نوجوانی به موسیقی علاقه داشت و با موسیقی غربی، به‌ویژه سبک راک و بلوز آشنا شد."],
+  ["شهرت و آثار ماندگار","او با اجرای ترانه مرد تنها در فیلم رضا موتوری به شهرت گسترده‌ای رسید. از آثار ماندگار او می‌توان به جمعه، مرد تنها، بوی عیدی و کودکانه اشاره کرد."],
+  const songName=document.createElement("p");
+ songName.textContent=artist.song;
+
+ const audio=document.createElement("audio");
+ audio.controls=true;
+ audio.preload="metadata";
+
+ const source=document.createElement("source");
+ source.src=artist.file;
+ source.type="audio/mpeg";
+
+ audio.appendChild(source);
+
+ const note=document.createElement("p");
+ note.className="music-note";
+ note.textContent="اگر آهنگ پخش نشد، نام فایل و پسوند آن را در GitHub بررسی کن.";
+
+ music.appendChild(musicTitle);
+ music.appendChild(songName);
+ music.appendChild(audio);
+ music.appendChild(note);
+
+ detail.appendChild(music);
+ container.appendChild(detail);
+ page.appendChild(container);
+
+ window.scrollTo(0,0);
 
 }
 
 function goContact(){
 
-document.getElementById("footer").scrollIntoView({
-behavior:"smooth"
-});
+ document.getElementById("footer").scrollIntoView({
+  behavior:"smooth"
+ });
 
 }
 
-renderArtists();
+document.getElementById("searchInput").addEventListener(
+ "input",
+ searchArtists
+);
+
+renderArtists(artists);
 
 </script>
 
